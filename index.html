@@ -129,7 +129,7 @@
         Chẩn đoán Sẵn sàng Văn hóa &amp; Triển khai 5S – Kaizen – Gemba
       </h1>
       <p class="mt-2 text-sm sm:text-base text-blue-100 max-w-4xl leading-relaxed">
-        Đánh giá nền tảng văn hóa doanh nghiệp (6 tiêu chí) và mức độ trưởng thành của 3 trụ cột vận hành (18 tiêu chí) theo thang 5 mức, từ đó chọn chiến lược triển khai phù hợp và xây dựng lộ trình 30–60–90 ngày.
+        <strong class="text-white">Bước 1</strong> đo nền tảng sẵn sàng của tổ chức (lãnh đạo, văn hóa, quản trị, nhân lực, nguồn lực – 6 tiêu chí). <strong class="text-white">Bước 2</strong> đo mức trưởng thành của 3 hệ thống 5S – Kaizen – Gemba (18 tiêu chí). Kết hợp hai tầng để chọn chiến lược triển khai và xây dựng lộ trình 30–60–90 ngày.
       </p>
 
       <!-- Thanh 4 nút chuyển bước (Stepper Tabs) -->
@@ -729,6 +729,21 @@
     </div>
   </div>
 
+  <!-- HỘP THOẠI NHẮC CHẤM ĐỦ TIÊU CHÍ -->
+  <div id="gate-modal" class="hidden fixed inset-0 bg-slate-900/60 z-50 overflow-y-auto no-print" onclick="if (event.target === this) closeGateModal()">
+    <div class="min-h-full flex items-center justify-center p-4">
+      <div class="w-full max-w-md bg-white rounded-xl border-t-4 border-[#EA580C] p-5">
+        <h3 id="gate-title" class="text-lg font-bold text-[#0B3B68]">Bạn còn thiếu tiêu chí</h3>
+        <p class="mt-1 text-sm text-slate-600">Bước 3 &amp; 4 tính chiến lược và lộ trình từ điểm đã chấm. Tiêu chí chưa chấm sẽ bị coi là <strong>Mức 1</strong>, nên kết quả có thể sai lệch.</p>
+        <div id="gate-list" class="mt-2 max-h-60 overflow-y-auto"></div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button onclick="gateContinueScoring()" class="flex-1 px-4 py-2.5 rounded-lg bg-[#0B3B68] hover:bg-[#082B4C] text-white text-sm font-semibold cursor-pointer">Chấm tiếp tiêu chí còn thiếu</button>
+          <button onclick="gatePreviewAnyway()" class="px-4 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-medium cursor-pointer">Vẫn xem thử</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer class="bg-white border-t border-slate-200 py-4 mt-8 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
@@ -1229,6 +1244,16 @@
       }
     };
 
+    // Nhãn khía cạnh sẵn sàng (đối chiếu với các khung quen thuộc: Chiến lược, Văn hóa, Quản trị, Nhân lực, Nguồn lực)
+    const CULTURE_DIMENSIONS = {
+      'cul_1': 'Chiến lược · Lãnh đạo',
+      'cul_2': 'Văn hóa',
+      'cul_3': 'Quản trị · Điều hành',
+      'cul_4': 'Nhân lực',
+      'cul_5': 'Quản trị · Chuẩn hóa',
+      'cul_6': 'Nguồn lực · Hạ tầng'
+    };
+
     // ==================== 3. TRẠNG THÁI ỨNG DỤNG ====================
     const STORAGE_KEY = 'lean_culture_5s_kaizen_gemba_v2';
 
@@ -1439,7 +1464,20 @@
       });
     }
 
-    function switchStep(stepNum) {
+    let gateDismissed = false; // đã chọn "Vẫn xem thử" trong phiên này
+
+    function getMissingCriteria() {
+      return getAllCriteria().filter(c => !(Number(state.scores[c.id]) >= 1));
+    }
+
+    function switchStep(stepNum, force = false) {
+      if (!force && stepNum >= 3 && !gateDismissed) {
+        const missing = getMissingCriteria();
+        if (missing.length) {
+          openGateModal(stepNum, missing);
+          return;
+        }
+      }
       state.currentStep = stepNum;
       saveState();
 
@@ -1471,14 +1509,18 @@
       CULTURE_PILLAR.criteria.forEach(criterion => {
         const selectedLevel = Number(state.scores[criterion.id]) || 0;
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50/40';
+        tr.className = 'hover:bg-slate-50/40 transition-shadow';
+        tr.id = `row-${criterion.id}`;
 
         const tdTitle = document.createElement('td');
-        tdTitle.className = 'p-3.5 align-top border-r border-slate-200 bg-slate-50/60 font-semibold text-slate-800';
+        tdTitle.className = 'p-3.5 align-top border-r border-slate-200 bg-slate-50/60 font-semibold text-slate-800'
+          + (selectedLevel ? '' : ' border-l-4 border-l-[#F97316]');
+        const dim = CULTURE_DIMENSIONS[criterion.id];
         tdTitle.innerHTML = `
+          ${dim ? `<div class="mb-1.5"><span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#EFF6FF] text-[#0B3B68] border border-[#BFDBFE]">${dim}</span></div>` : ''}
           <div>${criterion.name}</div>
-          <div class="mt-2 text-xs font-medium ${selectedLevel ? 'text-[#16A34A]' : 'text-slate-400'}">
-            ${selectedLevel ? `✓ Đã chọn: Mức ${selectedLevel}` : 'Chưa chọn mức'}
+          <div class="mt-2 text-xs font-medium ${selectedLevel ? 'text-[#16A34A]' : 'text-[#EA580C]'}">
+            ${selectedLevel ? `✓ Đã chọn: Mức ${selectedLevel}` : '⚠ Chưa chọn mức'}
           </div>
         `;
         tr.appendChild(tdTitle);
@@ -1607,14 +1649,18 @@
       pillar.criteria.forEach(criterion => {
         const selectedLevel = Number(state.scores[criterion.id]) || 0;
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50/40';
+        tr.className = 'hover:bg-slate-50/40 transition-shadow';
+        tr.id = `row-${criterion.id}`;
 
         const tdTitle = document.createElement('td');
-        tdTitle.className = 'p-3.5 align-top border-r border-slate-200 bg-slate-50/60 font-semibold text-slate-800';
+        tdTitle.className = 'p-3.5 align-top border-r border-slate-200 bg-slate-50/60 font-semibold text-slate-800'
+          + (selectedLevel ? '' : ' border-l-4 border-l-[#F97316]');
+        const dim = CULTURE_DIMENSIONS[criterion.id];
         tdTitle.innerHTML = `
+          ${dim ? `<div class="mb-1.5"><span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#EFF6FF] text-[#0B3B68] border border-[#BFDBFE]">${dim}</span></div>` : ''}
           <div>${criterion.name}</div>
-          <div class="mt-2 text-xs font-medium ${selectedLevel ? 'text-[#16A34A]' : 'text-slate-400'}">
-            ${selectedLevel ? `✓ Đã chọn: Mức ${selectedLevel}` : 'Chưa chọn mức'}
+          <div class="mt-2 text-xs font-medium ${selectedLevel ? 'text-[#16A34A]' : 'text-[#EA580C]'}">
+            ${selectedLevel ? `✓ Đã chọn: Mức ${selectedLevel}` : '⚠ Chưa chọn mức'}
           </div>
         `;
         tr.appendChild(tdTitle);
@@ -2677,6 +2723,12 @@
 
     function openResultCard() {
       renderResultCard();
+      const complete = getOverallStats().totalCount >= 24;
+      const dl = document.getElementById('btn-download-card');
+      dl.className = complete
+        ? 'flex-1 px-4 py-2.5 rounded-lg bg-[#16A34A] hover:bg-green-700 text-white text-sm font-semibold cursor-pointer'
+        : 'flex-1 px-4 py-2.5 rounded-lg bg-slate-300 text-slate-600 text-sm font-semibold cursor-not-allowed';
+      dl.textContent = complete ? '⬇ Tải ảnh (PNG)' : '🔒 Chấm đủ 24/24 để tải ảnh';
       document.getElementById('result-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
@@ -2687,6 +2739,11 @@
     }
 
     async function downloadResultCard() {
+      const done = getOverallStats().totalCount;
+      if (done < 24) {
+        showToast(`Cần chấm đủ 24/24 tiêu chí mới tải được ảnh (hiện ${done}/24).`, 'warning');
+        return;
+      }
       if (typeof html2canvas !== 'function') {
         showToast('Chưa tải được công cụ xuất ảnh. Hãy chụp màn hình thẻ kết quả.', 'warning');
         return;
@@ -2726,12 +2783,65 @@
       if (e.key === 'Escape') closeResultCard();
     });
 
+    // ==================== RÀNG BUỘC MỀM: NHẮC CHẤM ĐỦ 24 TIÊU CHÍ ====================
+    let gatePendingStep = 3;
+
+    function openGateModal(stepNum, missing) {
+      gatePendingStep = stepNum;
+      const groups = [
+        { id: 'culture', name: 'Bước 1 · Văn hóa' },
+        { id: '5s', name: 'Bước 2 · 5S' },
+        { id: 'kaizen', name: 'Bước 2 · Kaizen' },
+        { id: 'gemba', name: 'Bước 2 · Gemba Walk' }
+      ];
+      const html = groups.map(g => {
+        const items = missing.filter(c => c.pillarId === g.id);
+        if (!items.length) return '';
+        return `<div class="mt-2">
+          <div class="text-xs font-bold text-[#0B3B68]">${g.name} — thiếu ${items.length}</div>
+          <ul class="mt-0.5 text-xs text-slate-600 list-disc pl-5">${items.map(c => `<li>${escapeHtml(c.shortName || c.name)}</li>`).join('')}</ul>
+        </div>`;
+      }).join('');
+      document.getElementById('gate-title').textContent = `Bạn còn thiếu ${missing.length}/24 tiêu chí`;
+      document.getElementById('gate-list').innerHTML = html;
+      document.getElementById('gate-modal').classList.remove('hidden');
+    }
+
+    function closeGateModal() {
+      document.getElementById('gate-modal').classList.add('hidden');
+    }
+
+    function gateContinueScoring() {
+      closeGateModal();
+      const first = getMissingCriteria()[0];
+      if (!first) return;
+      if (first.pillarId === 'culture') {
+        switchStep(1, true);
+      } else {
+        state.currentPillar = first.pillarId;
+        switchStep(2, true);
+      }
+      setTimeout(() => {
+        const row = document.getElementById(`row-${first.id}`);
+        if (!row) return;
+        row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        row.style.boxShadow = '0 0 0 3px #F97316 inset';
+        setTimeout(() => { row.style.boxShadow = ''; }, 2200);
+      }, 350);
+    }
+
+    function gatePreviewAnyway() {
+      gateDismissed = true;
+      closeGateModal();
+      switchStep(gatePendingStep, true);
+    }
+
     // ==================== KHỞI CHẠY ỨNG DỤNG ====================
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       fillStudentInputs();
       updateHeaderSummary();
-      switchStep(state.currentStep || 1);
+      switchStep(state.currentStep || 1, true);
     });
   </script>
 </body>
