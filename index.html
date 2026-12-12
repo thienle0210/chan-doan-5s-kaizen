@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chẩn đoán Sẵn sàng Văn hóa &amp; Triển khai 5S – Kaizen – Gemba (Lộ trình 30–60–90 Ngày)</title>
+  <meta name="description" content="Công cụ tự đánh giá Sẵn sàng Văn hóa & mức độ trưởng thành 5S – Kaizen – Gemba, kèm lộ trình 30–60–90 ngày." />
+  <meta name="theme-color" content="#0B3B68" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B3B68'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>5S</text></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    if (window.tailwind) tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0B3B68',
+              dark: '#082B4C',
+              light: '#EFF6FF',
+              border: '#BFDBFE',
+            },
+            emeraldLean: {
+              DEFAULT: '#16A34A',
+              light: '#ECFDF5',
+              border: '#86EFAC',
+            },
+            orangeLean: {
+              DEFAULT: '#EA580C',
+              light: '#FFF7ED',
+              border: '#FDBA74',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Thanh cuộn ngang mượt mà cho bảng ma trận Rubric trên thiết bị nhỏ */
+    .rubric-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+    .rubric-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 4px;
+    }
+    .rubric-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    .rubric-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Điện thoại: biến bảng Rubric thành dạng thẻ dọc, không phải cuộn ngang */
+    @media (max-width: 767px) {
+      .rubric-table { min-width: 0 !important; }
+      .rubric-table thead { display: none; }
+      .rubric-table, .rubric-table tbody, .rubric-table tr, .rubric-table td { display: block; width: 100%; }
+      .rubric-table tr { padding-bottom: 6px; }
+      .rubric-table td { border-right: none !important; }
+      .rubric-table td:first-child { position: sticky; top: 0; z-index: 5; background: #F1F5F9; }
+      .rubric-table td button { min-height: 0 !important; }
+    }
+
+    /* Tối ưu hóa in ấn & xuất báo cáo PDF */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-grid-1 {
+        grid-template-columns: 1fr !important;
+      }
+      header {
+        background-color: #0B3B68 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .badge-print {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Container hiển thị thông báo nhanh (Toast) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- HEADER & THANH ĐIỀU HƯỚNG 4 BƯỚC -->
+  <header class="bg-[#0B3B68] text-white border-b border-[#082B4C]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-5">
+      <!-- Nhãn hệ thống phía trên -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3 py-1 rounded-md text-xs font-semibold tracking-wide uppercase text-blue-100">
+          <span class="w-2 h-2 rounded-full bg-[#16A34A]"></span>
+          Lean Operational Excellence Toolkit
+        </div>
+        <div class="text-xs text-blue-200 hidden sm:block">
+          Chuẩn chẩn đoán thực chiến tại hiện trường (Gemba Assessment)
+        </div>
+      </div>
+
+      <!-- Tiêu đề chính & Mô tả ngắn -->
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+        Chẩn đoán Sẵn sàng Văn hóa &amp; Triển khai 5S – Kaizen – Gemba
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-blue-100 max-w-4xl leading-relaxed">
+        Đánh giá nền tảng văn hóa doanh nghiệp (6 tiêu chí) và mức độ trưởng thành của 3 trụ cột vận hành (18 tiêu chí) theo thang 5 mức, từ đó chọn chiến lược triển khai phù hợp và xây dựng lộ trình 30–60–90 ngày.
+      </p>
+
+      <!-- Thanh 4 nút chuyển bước (Stepper Tabs) -->
+      <nav aria-label="Quy trình 4 bước" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 no-print">
+        <button id="tab-step-1" onclick="switchStep(1)" class="step-tab flex items-center justify-between px-4 py-3 rounded-lg text-left font-semibold text-sm transition-colors border">
+          <span>1 · Sẵn sàng &amp; Văn hóa</span>
+          <span id="tab-badge-1" class="text-xs px-2 py-0.5 rounded bg-white/20">0/6</span>
+        </button>
+        <button id="tab-step-2" onclick="switchStep(2)" class="step-tab flex items-center justify-between px-4 py-3 rounded-lg text-left font-semibold text-sm transition-colors border">
+          <span>2 · Chẩn đoán 5S–Kaizen–Gemba</span>
+          <span id="tab-badge-2" class="text-xs px-2 py-0.5 rounded bg-white/20">0/18</span>
+        </button>
+        <button id="tab-step-3" onclick="switchStep(3)" class="step-tab flex items-center justify-between px-4 py-3 rounded-lg text-left font-semibold text-sm transition-colors border">
+          <span>3 · Chiến lược &amp; Ưu tiên</span>
+          <span id="tab-badge-3" class="text-xs px-2 py-0.5 rounded bg-white/20">Fit</span>
+        </button>
+        <button id="tab-step-4" onclick="switchStep(4)" class="step-tab flex items-center justify-between px-4 py-3 rounded-lg text-left font-semibold text-sm transition-colors border">
+          <span>4 · Lộ trình 30–60–90 &amp; Chấm lại</span>
+          <span id="tab-badge-4" class="text-xs px-2 py-0.5 rounded bg-white/20">Plan</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Thanh tóm tắt nhanh điểm số & tiến độ -->
+    <div class="bg-[#082B4C] border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+          <div class="flex items-center gap-1.5">
+            <span class="text-blue-200">Văn hóa:</span>
+            <span id="header-score-culture" class="font-bold text-white bg-white/15 px-2 py-0.5 rounded">— / 5.0</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-blue-200">5S:</span>
+            <span id="header-score-5s" class="font-bold text-white bg-white/10 px-2 py-0.5 rounded">— / 5.0</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-blue-200">Kaizen:</span>
+            <span id="header-score-kaizen" class="font-bold text-white bg-white/10 px-2 py-0.5 rounded">— / 5.0</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-blue-200">Gemba Walk:</span>
+            <span id="header-score-gemba" class="font-bold text-white bg-white/10 px-2 py-0.5 rounded">— / 5.0</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="text-blue-200">Tiến độ chấm tổng:</span>
+          <span id="header-progress-text" class="font-bold text-white bg-[#16A34A] px-2.5 py-0.5 rounded">0/24 tiêu chí</span>
+          <button onclick="openResultCard()" class="no-print font-bold text-[#0B3B68] bg-white hover:bg-blue-50 px-3 py-1 rounded cursor-pointer">📸 Thẻ kết quả</button>
+          <button onclick="startNewAttempt()" class="no-print font-semibold text-white border border-white/30 hover:bg-white/10 px-3 py-1 rounded cursor-pointer">Làm bài mới</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH 4 BƯỚC -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== BƯỚC 1: ĐÁNH GIÁ MỨC ĐỘ SẴN SÀNG & VĂN HÓA DOANH NGHIỆP ==================== -->
+    <section id="section-step-1" class="space-y-6">
+      <!-- THÔNG TIN HỌC VIÊN (hiện trên Thẻ kết quả khi chụp màn hình) -->
+      <div class="bg-white border-2 border-[#16A34A] rounded-xl p-5 sm:p-6 no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-[#0B3B68]">Thông tin học viên</h2>
+            <p class="text-xs text-slate-600 mt-0.5">Điền trước khi làm bài — thông tin này in trên <strong>Thẻ kết quả</strong> để bạn chụp hình nộp lại.</p>
+          </div>
+          <span id="student-info-status" class="text-xs font-semibold px-2.5 py-1 rounded bg-orange-50 text-[#EA580C] border border-orange-200 self-start">Chưa điền họ tên</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="student-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Họ và tên *</label>
+            <input id="student-name" type="text" maxlength="60" oninput="saveStudentInfo()" placeholder="VD: Nguyễn Văn A" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-[#0B3B68]" />
+          </div>
+          <div>
+            <label for="student-class" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Lớp / Khóa học</label>
+            <input id="student-class" type="text" maxlength="60" oninput="saveStudentInfo()" placeholder="VD: Lean K12 – Nhóm 3" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-[#0B3B68]" />
+          </div>
+          <div>
+            <label for="student-org" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Đơn vị / Bộ phận đánh giá</label>
+            <input id="student-org" type="text" maxlength="80" oninput="saveStudentInfo()" placeholder="VD: Xưởng lắp ráp – Cty ABC" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-[#0B3B68]" />
+          </div>
+        </div>
+        <p class="mt-3 text-xs text-slate-500">
+          <strong class="text-slate-700">Cách làm:</strong> chấm Bước 1 (6 tiêu chí) → Bước 2 (18 tiêu chí) → xem Bước 3 &amp; 4 → bấm <strong>📸 Thẻ kết quả</strong> để tải ảnh hoặc chụp màn hình nộp giảng viên.
+        </p>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-7">
+        <!-- Tiêu đề & Nút thao tác nhanh -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#0B3B68]">
+              Bước 1: Đánh giá Mức độ Sẵn sàng &amp; Văn hóa Doanh nghiệp
+            </h2>
+            <p class="mt-1 text-sm text-slate-600">
+              Đánh giá nền tảng văn hóa và mức độ sẵn sàng thay đổi của tổ chức trước khi lựa chọn cách thức triển khai 5S – Kaizen – Gemba.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button onclick="fillSampleData()" class="px-4 py-2.5 rounded-lg bg-[#0B3B68] hover:bg-[#082B4C] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+              Điền ví dụ minh họa
+            </button>
+            <button onclick="clearCultureScores()" class="px-4 py-2.5 rounded-lg bg-[#EA580C] hover:bg-orange-700 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+              Xóa điểm bước này
+            </button>
+          </div>
+        </div>
+
+        <!-- Box mục tiêu nền xanh nhạt -->
+        <div class="mt-5 bg-[#ECFDF5] border-l-4 border-[#16A34A] rounded-r-lg p-4 text-sm text-slate-800">
+          <strong class="text-[#0B3B68]">Tại sao cần đo Readiness &amp; Culture trước?</strong>
+          80% các dự án 5S – Kaizen – Gemba thất bại hoặc rơi vào bẫy <em>"làm phong trào đối phó"</em> (dọn dẹp khi có khách kiểm tra) không phải vì thiếu công cụ, mà vì thiếu cam kết làm gương của lãnh đạo, còn tâm lý sợ sai/đổ lỗi, hoặc tuyến đầu không có thời gian và quyền cải tiến. Kết quả Bước 1 quyết định <strong>cách thức triển khai</strong> ở Bước 3 &amp; 4.
+        </div>
+
+        <!-- Bảng ma trận Rubric 6 tiêu chí Văn hóa x 5 mức -->
+        <div class="mt-6 overflow-x-auto rubric-scroll border border-slate-200 rounded-xl">
+          <table class="rubric-table w-full min-w-[960px] border-collapse text-left">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
+                <th class="p-3.5 w-56 border-r border-slate-200">Tiêu chí Văn hóa &amp; Sẵn sàng</th>
+                <th class="p-3.5 w-1/5 border-r border-slate-200 text-slate-700">Mức 1 · Thấp nhất</th>
+                <th class="p-3.5 w-1/5 border-r border-slate-200 text-slate-700">Mức 2 · Khởi đầu</th>
+                <th class="p-3.5 w-1/5 border-r border-slate-200 text-slate-700">Mức 3 · Chuẩn hóa</th>
+                <th class="p-3.5 w-1/5 border-r border-slate-200 text-slate-700">Mức 4 · Ổn định</th>
+                <th class="p-3.5 w-1/5 text-slate-700">Mức 5 · Tốt nhất</th>
+              </tr>
+            </thead>
+            <tbody id="culture-rubric-tbody" class="divide-y divide-slate-200 text-sm">
+              <!-- Hiển thị tự động qua JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Chú thích & Nút chuyển sang Bước 2 -->
+        <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3">
+          <p class="text-xs text-slate-500">
+            <span class="font-semibold text-slate-700">Thang điểm:</span> 1 = chưa sẵn sàng, 5 = văn hóa tự giác vững mạnh.
+            <span class="inline-block w-3 h-3 rounded-sm bg-[#ECFDF5] border border-[#16A34A] align-middle ml-2 mr-1"></span>Viền xanh = mức đã chọn. Bấm lại vào ô đã chọn để bỏ chọn.
+          </p>
+          <button onclick="switchStep(2)" class="px-5 py-2.5 rounded-lg bg-[#0B3B68] hover:bg-[#082B4C] text-white text-sm font-semibold transition-colors cursor-pointer self-start sm:self-auto">
+            Tiếp tục Bước 2: Chẩn đoán 5S–Kaizen–Gemba →
+          </button>
+        </div>
+      </div>
+
+      <!-- Thẻ kết quả chẩn đoán tức thời: Hồ sơ Văn hóa & Mức độ Sẵn sàng hiện tại -->
+      <div id="culture-profile-card" class="bg-white border-2 border-[#0B3B68] rounded-xl p-5 sm:p-6">
+        <!-- Hiển thị tự động qua JS -->
+      </div>
+    </section>
+
+    <!-- ==================== BƯỚC 2: CHẨN ĐOÁN HỆ THỐNG 5S – KAIZEN – GEMBA ==================== -->
+    <section id="section-step-2" class="hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-7">
+        <!-- Tiêu đề & Nút thao tác nhanh -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#0B3B68]">
+              Bước 2: Chẩn đoán Mức độ Trưởng thành 5S – Kaizen – Gemba
+            </h2>
+            <p class="mt-1 text-sm text-slate-600">
+              Chọn từng trụ cột (18 tiêu chí), bấm vào ô mô tả đúng nhất với thực tế hiện trường. Bấm lại ô đã chọn để bỏ chọn.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button onclick="fillSampleData()" class="px-4 py-2.5 rounded-lg bg-[#0B3B68] hover:bg-[#082B4C] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+              Điền ví dụ minh họa
+            </button>
+            <button onclick="clearCurrentPillar()" class="px-4 py-2.5 rounded-lg bg-[#EA580C] hover:bg-orange-700 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+              Xóa điểm hệ thống này
+            </button>
+            <button onclick="clearAllScores()" class="px-3.5 py-2.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+              Xóa tất cả
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Nút chọn hệ thống con (Sub-tabs dạng pill) -->
+        <div class="mt-5 flex flex-wrap gap-2.5" role="tablist">
+          <button id="pillar-btn-5s" onclick="switchPillar('5s')" class="pillar-tab px-4 py-2.5 rounded-lg text-sm font-semibold border transition-colors cursor-pointer flex items-center gap-2">
+            <span>1. Hệ thống 5S (Workplace Organization)</span>
+            <span id="pillar-count-5s" class="text-xs px-2 py-0.5 rounded-full">0/6</span>
+          </button>
+          <button id="pillar-btn-kaizen" onclick="switchPillar('kaizen')" class="pillar-tab px-4 py-2.5 rounded-lg text-sm font-semibold border transition-colors cursor-pointer flex items-center gap-2">
+            <span>2. Hệ thống Kaizen (Continuous Improvement)</span>
+            <span id="pillar-count-kaizen" class="text-xs px-2 py-0.5 rounded-full">0/6</span>
+          </button>
+          <button id="pillar-btn-gemba" onclick="switchPillar('gemba')" class="pillar-tab px-4 py-2.5 rounded-lg text-sm font-semibold border transition-colors cursor-pointer flex items-center gap-2">
+            <span>3. Hệ thống Gemba Walk (Go &amp; See Leadership)</span>
+            <span id="pillar-count-gemba" class="text-xs px-2 py-0.5 rounded-full">0/6</span>
+          </button>
+        </div>
+
+        <!-- Khung mục tiêu cốt lõi màu xanh nhạt -->
+        <div id="pillar-objective-box" class="mt-5 bg-[#ECFDF5] border-l-4 border-[#16A34A] rounded-r-lg p-4 text-sm text-slate-800">
+          <!-- Hiển thị tự động qua JS -->
+        </div>
+
+        <!-- Bảng ma trận Rubric 6 tiêu chí x 5 mức độ -->
+        <div class="mt-6 overflow-x-auto rubric-scroll border border-slate-200 rounded-xl">
+          <table class="rubric-table w-full min-w-[960px] border-collapse text-left">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
+                <th class="p-3.5 w-56 border-r border-slate-200">Tiêu chí đánh giá</th>
+                <th class="p-3.5 w-1/5 border-r border-slate-200 text-slate-700">Mức 1 · Thấp nhất</th>
+                <th class="p-3.5 w-1/5 border-r border-slate-200 text-slate-700">Mức 2 · Khởi đầu</th>
+                <th class="p-3.5 w-1/5 border-r border-slate-200 text-slate-700">Mức 3 · Chuẩn hóa</th>
+                <th class="p-3.5 w-1/5 border-r border-slate-200 text-slate-700">Mức 4 · Ổn định</th>
+                <th class="p-3.5 w-1/5 text-slate-700">Mức 5 · Tốt nhất</th>
+              </tr>
+            </thead>
+            <tbody id="rubric-tbody" class="divide-y divide-slate-200 text-sm">
+              <!-- Hiển thị tự động qua JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Chú thích & Nút chuyển tiếp -->
+        <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3">
+          <p class="text-xs text-slate-500">
+            <span class="font-semibold text-slate-700">Điểm hiệu quả:</span> 1 = thấp nhất, 5 = tốt nhất.
+            <span class="inline-block w-3 h-3 rounded-sm bg-[#ECFDF5] border border-[#16A34A] align-middle ml-2 mr-1"></span>Viền xanh = mức đã chọn. Bấm lại vào ô đã chọn để bỏ chọn.
+          </p>
+          <div class="flex items-center gap-3">
+            <button id="btn-next-pillar" onclick="nextPillarOrStep()" class="px-5 py-2.5 rounded-lg bg-[#0B3B68] hover:bg-[#082B4C] text-white text-sm font-semibold transition-colors cursor-pointer">
+              Tiếp tục hệ thống tiếp theo →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BƯỚC 3: CHIẾN LƯỢC TRIỂN KHAI THEO VĂN HÓA & PHÂN TÍCH GAP ==================== -->
+    <section id="section-step-3" class="hidden space-y-6">
+      <!-- Bộ chọn bối cảnh áp dụng & Mức mục tiêu 90 ngày -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+          <div>
+            <h2 class="text-xl font-bold text-[#0B3B68]">Bước 3: Chiến lược Triển khai theo Văn hóa &amp; Phân tích Gap</h2>
+            <p class="text-sm text-slate-600 mt-0.5">
+              Kết hợp điểm Sẵn sàng Văn hóa (Bước 1) với điểm Hệ thống (Bước 2) để xác định cách thức triển khai tối ưu và ưu tiên lấp đầy khoảng trống.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0 no-print">
+            <button onclick="openResultCard()" class="px-5 py-2.5 rounded-lg bg-[#16A34A] hover:bg-green-700 text-white text-sm font-semibold transition-colors cursor-pointer">
+              📸 Thẻ kết quả
+            </button>
+            <button onclick="switchStep(4)" class="px-5 py-2.5 rounded-lg bg-[#EA580C] hover:bg-orange-700 text-white text-sm font-semibold transition-colors cursor-pointer">
+              Xem Bước 4: Lộ trình 30–60–90 ngày →
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label for="select-org-type" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+              Loại hình đơn vị áp dụng
+            </label>
+            <select id="select-org-type" onchange="updateContextSettings()" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:border-[#0B3B68]">
+              <option value="manufacturing">Sản xuất / Nhà máy (Manufacturing &amp; Assembly)</option>
+              <option value="logistics">Kho vận / Logistics (Warehouse &amp; Supply Chain)</option>
+              <option value="office">Văn phòng / Dịch vụ (Office &amp; Shared Services)</option>
+              <option value="lab">Phòng Lab / Y tế (Laboratory &amp; Healthcare)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="select-target-score" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+              Mức điểm mục tiêu sau 90 ngày
+            </label>
+            <select id="select-target-score" onchange="updateContextSettings()" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:border-[#0B3B68]">
+              <option value="3.0">Mức 3.0 – Chuẩn hóa cơ bản (Standardized Foundation)</option>
+              <option value="3.5" selected>Mức 3.5 – Vận hành ổn định (Consistent Execution)</option>
+              <option value="4.0">Mức 4.0 – Vượt trội &amp; Chủ động (Proactive Excellence)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- KHỐI 1: MA TRẬN QUYẾT ĐỊNH CÁCH TRIỂN KHAI (READINESS & CULTURE x SYSTEM MATURITY) -->
+      <div id="culture-strategy-matrix-card" class="bg-white border-2 border-[#0B3B68] rounded-xl p-5 sm:p-6">
+        <!-- Hiển thị tự động qua JS -->
+      </div>
+
+      <!-- KHỐI 2: BẢNG TỔNG HỢP 4 TRỤ CỘT & BIỂU ĐỒ SO SÁNH -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+          <h3 class="text-lg font-bold text-[#0B3B68] mb-1">Tổng hợp điểm Trưởng thành theo 4 Trụ cột</h3>
+          <p class="text-xs text-slate-500 mb-4">
+            Bao gồm Nền tảng Văn hóa &amp; 3 Trụ cột vận hành (Cấp 1: &lt;2.0 · Cấp 2: 2.0–2.9 · Cấp 3: 3.0–3.9 · Cấp 4: ≥4.0)
+          </p>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-lg">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase text-slate-600">
+                  <th class="p-3">Trụ cột đánh giá</th>
+                  <th class="p-3 text-center">Đã chấm</th>
+                  <th class="p-3 text-center">Hiện tại</th>
+                  <th class="p-3 text-center">Mục tiêu</th>
+                  <th class="p-3 text-center">Gap</th>
+                  <th class="p-3">Cấp độ trưởng thành</th>
+                </tr>
+              </thead>
+              <tbody id="pillar-summary-tbody" class="divide-y divide-slate-200">
+                <!-- Hiển thị tự động qua JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-[#0B3B68] mb-1">Biểu đồ Hiện tại vs. Mục tiêu 90 ngày</h3>
+            <p class="text-xs text-slate-500 mb-5">So sánh trực quan khoảng trống cần lấp đầy trên thang 5.0</p>
+            <div id="pillar-bars-container" class="space-y-4">
+              <!-- Hiển thị tự động qua JS -->
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-4 text-xs text-slate-600">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-[#0B3B68] inline-block"></span>
+              <span>Điểm hiện tại</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-[#EA580C]/40 border border-[#EA580C] inline-block"></span>
+              <span>Khoảng trống (Gap)</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-0.5 h-3.5 bg-[#16A34A] inline-block"></span>
+              <span>Mục tiêu 90 ngày</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bảng xếp hạng Top Gaps (24 tiêu chí) & Điều chỉnh mức ưu tiên -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-[#0B3B68]">Bảng Xếp hạng Khoảng trống (24 Tiêu chí) &amp; Phân bổ Giai đoạn</h3>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Tự động sắp xếp các tiêu chí Văn hóa &amp; Hệ thống có Gap lớn nhất vào 3 giai đoạn (0–30, 31–60, 61–90 ngày). Bạn có thể điều chỉnh mức ưu tiên để cập nhật Lộ trình ở Bước 4.
+            </p>
+          </div>
+          <button onclick="resetCustomPriorities()" class="text-xs font-semibold text-[#0B3B68] hover:underline self-start sm:self-auto cursor-pointer">
+            Đặt lại ưu tiên mặc định
+          </button>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-lg">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase text-slate-600">
+                <th class="p-3 w-12 text-center">#</th>
+                <th class="p-3 w-32">Trụ cột</th>
+                <th class="p-3">Tiêu chí đánh giá</th>
+                <th class="p-3 text-center w-24">Hiện tại</th>
+                <th class="p-3 text-center w-24">Mục tiêu</th>
+                <th class="p-3 text-center w-24">Gap</th>
+                <th class="p-3 w-44">Mức ưu tiên</th>
+                <th class="p-3 w-48">Phân bổ lộ trình</th>
+              </tr>
+            </thead>
+            <tbody id="top-gaps-tbody" class="divide-y divide-slate-200">
+              <!-- Hiển thị tự động qua JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BƯỚC 4: LỘ TRÌNH TRIỂN KHAI 30 – 60 – 90 NGÀY & ĐÁNH GIÁ LẠI ==================== -->
+    <section id="section-step-4" class="hidden space-y-6">
+      <!-- Tiêu đề & Nút xuất báo cáo -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#16A34A] mb-1">
+              <span>Kế hoạch hành động cá nhân hóa theo Văn hóa &amp; Gap</span>
+              <span>•</span>
+              <span id="roadmap-context-label">Sản xuất / Nhà máy</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#0B3B68]">
+              Bước 4: Lộ trình Triển khai 30 – 60 – 90 Ngày &amp; Chấm lại
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Tích hợp đồng bộ hành động xây dựng nền tảng văn hóa (Bước 1) với các giải pháp kỹ thuật 5S – Kaizen – Gemba (Bước 2). Đánh dấu hoàn thành hoặc bổ sung đầu việc tùy chỉnh.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0 no-print">
+            <button onclick="openResultCard()" class="px-4 py-2.5 rounded-lg bg-[#16A34A] hover:bg-green-700 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+              📸 Thẻ kết quả
+            </button>
+            <button onclick="copyRoadmapMarkdown()" class="px-4 py-2.5 rounded-lg bg-[#0B3B68] hover:bg-[#082B4C] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+              <span>Sao chép Lộ trình (Markdown)</span>
+            </button>
+            <button onclick="window.print()" class="px-4 py-2.5 rounded-lg bg-[#EA580C] hover:bg-orange-700 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              <span>In / Xuất PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bộ lọc theo trụ cột & Tiến độ hoàn thành -->
+        <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-slate-500 mr-1">Lọc theo trụ cột:</span>
+            <button onclick="setRoadmapFilter('all')" id="rm-filter-all" class="rm-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold border cursor-pointer">Tất cả</button>
+            <button onclick="setRoadmapFilter('culture')" id="rm-filter-culture" class="rm-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold border cursor-pointer">Văn hóa</button>
+            <button onclick="setRoadmapFilter('5s')" id="rm-filter-5s" class="rm-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold border cursor-pointer">5S</button>
+            <button onclick="setRoadmapFilter('kaizen')" id="rm-filter-kaizen" class="rm-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold border cursor-pointer">Kaizen</button>
+            <button onclick="setRoadmapFilter('gemba')" id="rm-filter-gemba" class="rm-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold border cursor-pointer">Gemba Walk</button>
+          </div>
+          <div id="roadmap-completion-summary" class="text-xs font-semibold text-[#16A34A] bg-[#ECFDF5] px-3 py-1.5 rounded-md border border-[#86EFAC]">
+            Hoàn thành: 0/0 đầu việc (0%)
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Cột giai đoạn 30 - 60 - 90 ngày -->
+      <div id="roadmap-columns-container" class="grid grid-cols-1 lg:grid-cols-3 gap-6 print-grid-1">
+        <!-- Hiển thị tự động qua JS -->
+      </div>
+
+      <!-- Hộp thoại thêm đầu việc tùy chỉnh -->
+      <div id="custom-task-modal" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4 no-print">
+        <div class="bg-white border border-slate-200 rounded-xl max-w-lg w-full p-6">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+            <h3 class="text-lg font-bold text-[#0B3B68]">+ Thêm đầu việc tùy chỉnh</h3>
+            <button onclick="closeAddTaskModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold cursor-pointer">&times;</button>
+          </div>
+          <form onsubmit="submitCustomTask(event)" class="mt-4 space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Giai đoạn triển khai</label>
+              <select id="custom-task-phase-select" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                <option value="30">0 – 30 Ngày: Chuẩn bị Văn hóa, Ổn định Nền tảng &amp; Quick Wins</option>
+                <option value="60">31 – 60 Ngày: Chuẩn hóa, Vận hành Hệ thống &amp; Gắn kết Tuyến đầu</option>
+                <option value="90">61 – 90 Ngày: Duy trì Kỷ luật Tự giác (Shitsuke) &amp; Nhân rộng (Yokoten)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Trụ cột</label>
+                <select id="custom-task-pillar" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                  <option value="culture">Văn hóa</option>
+                  <option value="5s">5S</option>
+                  <option value="kaizen">Kaizen</option>
+                  <option value="gemba">Gemba Walk</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Người phụ trách (RACI)</label>
+                <input type="text" id="custom-task-owner" placeholder="VD: Ban Giám đốc / Tổ trưởng" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nội dung hành động cụ thể</label>
+              <textarea id="custom-task-text" rows="3" required placeholder="Mô tả hành động tại hiện trường, khu vực áp dụng và kết quả đầu ra..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+            </div>
+            <div class="flex justify-end gap-2.5 pt-2">
+              <button type="button" onclick="closeAddTaskModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 cursor-pointer">Hủy</button>
+              <button type="submit" class="px-4 py-2 rounded-lg bg-[#0B3B68] text-white text-sm font-semibold hover:bg-[#082B4C] cursor-pointer">Thêm vào lộ trình</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- PHẦN CUỐI BƯỚC 4: THEO DÕI TIẾN ĐỘ & ĐỐI CHIẾU CHẤM LẠI SAU 90 NGÀY (24 TIÊU CHÍ) -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-[#0B3B68]">Đối chiếu Điểm Baseline (Ngày 0) vs. Đánh giá lại (Sau 90 Ngày)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Theo dõi tiến độ hoàn thành lộ trình và chấm điểm đánh giá lại (1–5) cho toàn bộ 24 tiêu chí (6 Văn hóa + 18 Hệ thống) sau 90 ngày triển khai.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <button onclick="simulate90DayReassessment()" class="px-4 py-2.5 rounded-lg bg-[#0B3B68] hover:bg-[#082B4C] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+              Mô phỏng điểm sau 90 ngày
+            </button>
+            <button onclick="clearReassessmentScores()" class="px-3.5 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+              Xóa điểm chấm lại
+            </button>
+          </div>
+        </div>
+
+        <!-- Thanh tiến độ hoàn thành đầu việc Lộ trình 30-60-90 -->
+        <div class="mt-5 bg-slate-50 border border-slate-200 rounded-lg p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-sm font-bold text-[#0B3B68]">Tiến độ hoàn thành đầu việc Lộ trình 30–60–90 ngày</span>
+            <span id="step4-roadmap-pct" class="text-sm font-extrabold text-[#16A34A]">0% (0/0 việc)</span>
+          </div>
+          <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+            <div id="step4-roadmap-bar" class="h-full bg-[#16A34A] transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="mt-2.5 grid grid-cols-3 gap-2 text-xs text-slate-600">
+            <div id="step4-phase30-stat">0–30 ngày: 0/0</div>
+            <div id="step4-phase60-stat" class="text-center">31–60 ngày: 0/0</div>
+            <div id="step4-phase90-stat" class="text-right">61–90 ngày: 0/0</div>
+          </div>
+        </div>
+
+        <!-- Bộ chỉ số KPI vận hành gợi ý theo dõi song song -->
+        <div class="mt-6">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">
+            Bộ chỉ số KPI vận hành gợi ý theo dõi song song
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="border border-slate-200 rounded-lg p-4 bg-white">
+              <div class="text-xs font-semibold text-slate-500">1. Điểm Audit 5S trung bình</div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <input type="number" step="0.1" min="0" max="100" id="kpi-audit-5s" oninput="saveKpis()" placeholder="85" class="w-24 text-xl font-extrabold text-[#0B3B68] border-b-2 border-slate-300 focus:border-[#16A34A] focus:outline-none pb-0.5" />
+                <span class="text-xs font-semibold text-slate-500">/ 100 điểm</span>
+              </div>
+              <div class="mt-1.5 text-[11px] text-[#16A34A] font-medium">Mục tiêu chuẩn: ≥ 85 điểm</div>
+            </div>
+
+            <div class="border border-slate-200 rounded-lg p-4 bg-white">
+              <div class="text-xs font-semibold text-slate-500">2. Kaizen Before–After / tháng</div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <input type="number" min="0" id="kpi-kaizen-count" oninput="saveKpis()" placeholder="12" class="w-24 text-xl font-extrabold text-[#0B3B68] border-b-2 border-slate-300 focus:border-[#16A34A] focus:outline-none pb-0.5" />
+                <span class="text-xs font-semibold text-slate-500">cải tiến / tổ</span>
+              </div>
+              <div class="mt-1.5 text-[11px] text-[#16A34A] font-medium">Mục tiêu chuẩn: ≥ 2 Kaizen/người/quý</div>
+            </div>
+
+            <div class="border border-slate-200 rounded-lg p-4 bg-white">
+              <div class="text-xs font-semibold text-slate-500">3. Tỷ lệ tuân thủ lịch Gemba Walk</div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <input type="number" min="0" max="100" id="kpi-gemba-rate" oninput="saveKpis()" placeholder="92" class="w-24 text-xl font-extrabold text-[#0B3B68] border-b-2 border-slate-300 focus:border-[#16A34A] focus:outline-none pb-0.5" />
+                <span class="text-xs font-semibold text-slate-500">% đúng lịch</span>
+              </div>
+              <div class="mt-1.5 text-[11px] text-[#16A34A] font-medium">Mục tiêu chuẩn: ≥ 90%</div>
+            </div>
+
+            <div class="border border-slate-200 rounded-lg p-4 bg-white">
+              <div class="text-xs font-semibold text-slate-500">4. Tỷ lệ đóng Action đúng hạn</div>
+              <div class="mt-2 flex items-baseline gap-2">
+                <input type="number" min="0" max="100" id="kpi-action-close" oninput="saveKpis()" placeholder="88" class="w-24 text-xl font-extrabold text-[#0B3B68] border-b-2 border-slate-300 focus:border-[#16A34A] focus:outline-none pb-0.5" />
+                <span class="text-xs font-semibold text-slate-500">% đúng hạn</span>
+              </div>
+              <div class="mt-1.5 text-[11px] text-[#16A34A] font-medium">Mục tiêu chuẩn: ≥ 85%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bảng đối chiếu 24 tiêu chí -->
+        <div class="mt-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <h4 class="text-base font-bold text-[#0B3B68]">Bảng Chấm lại 24 Tiêu chí (6 Văn hóa + 18 Hệ thống)</h4>
+            <div id="step4-delta-summary" class="text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-lg bg-[#EFF6FF] text-[#0B3B68] border border-[#BFDBFE]">
+              Tăng trưởng TB: —
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-lg">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase text-slate-600">
+                  <th class="p-3 w-32">Trụ cột</th>
+                  <th class="p-3">Tiêu chí</th>
+                  <th class="p-3 text-center w-28">Baseline (N0)</th>
+                  <th class="p-3 text-center w-52">Đánh giá lại (Sau 90 ngày)</th>
+                  <th class="p-3 text-center w-28">Tăng trưởng</th>
+                  <th class="p-3 text-center w-32">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="reassessment-tbody" class="divide-y divide-slate-200">
+                <!-- Hiển thị tự động qua JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- THẺ KẾT QUẢ ĐỂ CHỤP HÌNH / TẢI ẢNH -->
+  <div id="result-modal" class="hidden fixed inset-0 bg-slate-900/60 z-50 overflow-y-auto no-print" onclick="if (event.target === this) closeResultCard()">
+    <div class="min-h-full flex flex-col items-center justify-center p-3 sm:p-6">
+      <div id="result-card" class="w-full max-w-md bg-white rounded-xl overflow-hidden">
+        <!-- Hiển thị tự động qua JS -->
+      </div>
+      <div class="w-full max-w-md mt-3 flex flex-wrap gap-2 justify-center">
+        <button onclick="downloadResultCard()" id="btn-download-card" class="flex-1 px-4 py-2.5 rounded-lg bg-[#16A34A] hover:bg-green-700 text-white text-sm font-semibold cursor-pointer">⬇ Tải ảnh (PNG)</button>
+        <button onclick="closeResultCard()" class="px-4 py-2.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 text-sm font-semibold cursor-pointer">Đóng</button>
+      </div>
+      <p class="w-full max-w-md mt-2 text-center text-xs text-blue-100">Không tải được ảnh? Hãy chụp màn hình thẻ phía trên.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>
+        Hệ thống Chẩn đoán Sẵn sàng Văn hóa &amp; Vận hành Lean: <strong>Culture – 5S – Kaizen – Gemba Walk</strong> &amp; Lộ trình 30–60–90 Ngày.
+      </div>
+      <div>
+        Dữ liệu tự động lưu cục bộ trên trình duyệt của bạn.
+      </div>
+    </div>
+  </footer>
+
+  <!-- LOGIC ỨNG DỤNG -->
+  <script>
+    // ==================== 1. DỮ LIỆU MA TRẬN RUBRIC (24 TIÊU CHÍ x 5 MỨC) ====================
+    const CULTURE_PILLAR = {
+      id: 'culture',
+      name: 'Sẵn sàng & Văn hóa',
+      shortName: 'Văn hóa',
+      criteria: [
+        {
+          id: 'cul_1',
+          name: '1. Cam kết & Làm gương của Lãnh đạo (Leadership Commitment & Role Modeling)',
+          shortName: 'Cam kết & Làm gương Lãnh đạo',
+          levels: [
+            'Khoán trắng cho cấp dưới hoặc phòng Lean; lãnh đạo không tham gia, thậm chí bỏ qua quy định 5S/an toàn khi vào xưởng.',
+            'Lãnh đạo ủng hộ bằng lời nói trong các cuộc họp đầu năm nhưng bận rộn sự vụ, hiếm khi trực tiếp xuống hiện trường.',
+            'Lãnh đạo ban hành chính sách rõ ràng, tham dự lễ phát động và duy trì đi Gemba Walk định kỳ hàng tuần theo lịch.',
+            'Lãnh đạo trực tiếp huấn luyện (Coaching) quản lý cấp trung tại hiện trường và phê duyệt nhanh nguồn lực tháo gỡ điểm nghẽn.',
+            'Lãnh đạo trực tiếp làm gương tại Gemba mỗi ngày, nhất quán tuyệt đối giữa lời nói và hành động, truyền cảm hứng văn hóa Lean.'
+          ]
+        },
+        {
+          id: 'cul_2',
+          name: '2. Tâm lý An toàn & Văn hóa Không đổ lỗi (Psychological Safety & Blame-Free Culture)',
+          shortName: 'Tâm lý An toàn & Không đổ lỗi',
+          levels: [
+            'Nhân viên sợ sai, giấu lỗi, né tránh báo cáo bất thường vì lo bị khiển trách, trừ lương hoặc quy trách nhiệm cá nhân.',
+            'Chỉ báo cáo sự cố khi không thể che giấu được nữa; các cuộc họp thường xoay quanh việc tìm "ai là người gây lỗi".',
+            'Lãnh đạo cam kết không trừng phạt khi báo cáo sớm bất thường; bắt đầu tách biệt lỗi do con người và lỗ hổng của quy trình.',
+            'Khuyến khích chia sẻ bài học từ sai sót (Lesson Learned); quản lý đặt câu hỏi tìm nguyên nhân hệ thống thay vì phán xét.',
+            'Văn hóa "Bad news first" (Tin xấu báo trước) vững mạnh: tuyến đầu tự tin nêu bất cập để cùng sửa quy trình ngay từ gốc.'
+          ]
+        },
+        {
+          id: 'cul_3',
+          name: '3. Tư duy Quy trình vs. Chữa cháy (Process Thinking vs. Firefighting)',
+          shortName: 'Tư duy Quy trình vs. Chữa cháy',
+          levels: [
+            'Suốt ngày chạy theo xử lý sự cố sự vụ; tổ chức vô tình khen thưởng những người "chữa cháy" giỏi thay vì người ngăn ngừa lỗi.',
+            'Có nhận thức cần cải tiến quy trình nhưng khi áp lực giao hàng tăng cao thì lập tức bỏ qua quy chuẩn để làm tắt cho kịp.',
+            'Bắt đầu thiết lập Standard Work (Thao tác chuẩn) cho công đoạn trọng yếu và dùng PDCA phân tích các lỗi lặp lại.',
+            'Ưu tiên ổn định quy trình chuẩn; mọi sai lệch đều được truy tìm nguyên nhân gốc (5 Whys) và khóa lỗi bằng Poka-Yoke.',
+            'Tư duy hệ thống thấm nhuần: chủ động ngăn ngừa sai lỗi từ khâu thiết kế quy trình, vận hành êm ái không phụ thuộc "anh hùng chữa cháy".'
+          ]
+        },
+        {
+          id: 'cul_4',
+          name: '4. Trao quyền & Sự tham gia của Tuyến đầu (Frontline Empowerment & Engagement)',
+          shortName: 'Trao quyền Tuyến đầu',
+          levels: [
+            'Nhân viên tuyến đầu chỉ làm theo mệnh lệnh một chiều, thụ động, coi việc cải tiến là trách nhiệm của kỹ sư hoặc quản lý.',
+            'Nhân viên có ý kiến phàn nàn về khó khăn trong công việc nhưng không có kênh đề xuất hoặc không được lắng nghe phản hồi.',
+            'Tuyến đầu được đào tạo nhận diện 8 Wastes và tham gia góp ý trên bảng Kaizen tổ; tổ trưởng hỗ trợ hiện thực hóa ý tưởng.',
+            'Trao quyền "Just Do It" cho nhóm tuyến đầu tự thực hiện các cải tiến nhỏ tại vị trí làm việc với ngân sách/vật tư sẵn có.',
+            'Tuyến đầu thực sự làm chủ công việc: chủ động phát hiện lãng phí, tự thiết kế cải tiến và tự hào trình bày kết quả Before–After.'
+          ]
+        },
+        {
+          id: 'cul_5',
+          name: '5. Tính Kỷ luật & Tuân thủ Chuẩn (Discipline & Standard Adherence)',
+          shortName: 'Kỷ luật & Tuân thủ Chuẩn',
+          levels: [
+            'Mỗi người làm một kiểu theo thói quen cá nhân; quy định 5S và quy trình ban hành xong rồi để đó, không ai kiểm tra.',
+            'Chỉ tuân thủ nghiêm túc khi có ban kiểm tra hoặc khách hàng đánh giá; sau đó nhanh chóng quay về thói quen cũ.',
+            'Có bảng kiểm (Checklist) và Audit định kỳ; quản lý nhắc nhở kịp thời khi phát hiện làm sai lệch Standard Work.',
+            'Standard Work được trực quan hóa dễ hiểu ngay tại vị trí thao tác; đội ngũ tuân thủ ổn định ngay cả khi không có giám sát.',
+            'Tôn trọng Standard Work như nền tảng bắt buộc trước khi Kaizen; kỷ luật tự giác (Shitsuke) trở thành thói quen tự nhiên.'
+          ]
+        },
+        {
+          id: 'cul_6',
+          name: '6. Nguồn lực & Thời gian cho Cải tiến (Dedicated Time & Resources for CI)',
+          shortName: 'Nguồn lực & Thời gian Cải tiến',
+          levels: [
+            'Không bố trí thời gian họp đầu ca hay vệ sinh 5S; coi mọi hoạt động cải tiến là việc làm thêm ngoài giờ không được hỗ trợ.',
+            'Phải tự xoay xở thời gian rảnh hiếm hoi để làm 5S/Kaizen; xin vật tư nhỏ (sơn, bảng, giá đỡ) mất nhiều tuần phê duyệt.',
+            'Bố trí cố định 10 phút họp đầu ca (Tier 1) và 10 phút 5S cuối ca trong định mức thời gian sản xuất/vận hành.',
+            'Có khung giờ chuẩn trong Leader Standard Work và quỹ vật tư/ngân sách nhanh (Quick Win Budget) giải ngân trong 48 giờ.',
+            'Nguồn lực thời gian, vật tư, đào tạo và đội ngũ hỗ trợ Lean được hoạch định bài bản trong kế hoạch vận hành hàng quý.'
+          ]
+        }
+      ]
+    };
+
+    const PILLARS = {
+      '5s': {
+        id: '5s',
+        name: 'Hệ thống 5S',
+        shortName: '5S',
+        fullTitle: '1. Hệ thống 5S (Workplace Organization)',
+        objective: 'Mục tiêu cốt lõi 5S: Loại bỏ vật dụng không cần thiết (Seiri), thiết lập trật tự trực quan "dễ thấy – dễ lấy – dễ trả" (Seiton), giữ sạch gắn với kiểm tra thiết bị (Seiso), duy trì tiêu chuẩn hóa (Seiketsu) và hình thành kỷ luật tự giác (Shitsuke) trên nền tảng an toàn hiện trường.',
+        criteria: [
+          {
+            id: '5s_1',
+            name: '1. Sàng lọc (Seiri) & Red Tag',
+            levels: [
+              'Vật tư, phế liệu, dụng cụ hỏng lẫn lộn tại khu vực làm việc; chưa có khái niệm phân loại cần/không cần.',
+              'Có dọn dẹp theo đợt khi có khách hoặc tổng vệ sinh, nhưng đồ thừa nhanh chóng tích tụ trở lại.',
+              'Đã áp dụng Red Tag (Thẻ đỏ) định kỳ và có khu vực cách ly (Red Tag Area) với thời hạn xử lý rõ ràng.',
+              'Ranh giới vật dụng cần thiết được định mức Min/Max; khu vực làm việc chỉ chứa đúng thứ cần cho ca sản xuất.',
+              'Tự động sàng lọc hàng ngày; không phát sinh tồn đọng vô chủ; luân chuyển vật tư thừa được kiểm soát chặt chẽ.'
+            ]
+          },
+          {
+            id: '5s_2',
+            name: '2. Sắp xếp (Seiton) & Visual Management',
+            levels: [
+              'Dụng cụ, bán thành phẩm để tùy tiện; mất nhiều thời gian tìm kiếm, đi lại; chưa có kẻ vạch sàn.',
+              'Có kẻ vạch lối đi và dán nhãn sơ bộ nhưng nhiều chỗ bong tróc, chưa đồng bộ và hay để sai vị trí.',
+              'Áp dụng Visual Management: kẻ vạch sàn chuẩn màu, đánh địa chỉ kệ/kho, dùng Shadow Board (bảng bóng dụng cụ).',
+              'Mọi vị trí tuân thủ nguyên tắc "3 Dễ" (Dễ thấy – Dễ lấy – Dễ trả) và FIFO; phát hiện ngay khi thiếu/sai vị trí trong 5 giây.',
+              'Bố trí layout tối ưu theo dòng chảy giá trị (One-piece flow), tích hợp Poka-Yoke chống đặt nhầm và chuẩn hóa toàn nhà máy.'
+            ]
+          },
+          {
+            id: '5s_3',
+            name: '3. Sạch sẽ (Seiso) & Nguồn gây bẩn',
+            levels: [
+              'Sàn nhà, máy móc bám bụi, dầu mỡ, rác thải; chỉ vệ sinh khi quá bẩn hoặc máy gặp sự cố.',
+              'Có phân công quét dọn cuối ca nhưng làm qua loa, chỉ làm sạch bề mặt bên ngoài.',
+              'Có sơ đồ phân vùng trách nhiệm vệ sinh (5S Map) và checklist vệ sinh đầu/cuối ca rõ ràng.',
+              'Thực hành "Cleaning = Inspection" (Vệ sinh là kiểm tra): phát hiện sớm rò rỉ, lỏng bulông và xử lý nguồn gây bẩn.',
+              'Triệt tiêu tận gốc các nguồn gây bẩn/rò rỉ; thiết bị luôn sáng bóng như mới, duy trì điều kiện vận hành chuẩn.'
+            ]
+          },
+          {
+            id: '5s_4',
+            name: '4. Săn sóc (Seiketsu) & Tiêu chuẩn hóa',
+            levels: [
+              'Chưa có tiêu chuẩn 5S bằng văn bản hay hình ảnh; mỗi người làm và hiểu một kiểu khác nhau.',
+              'Có bảng nội quy 5S chung chung treo tường nhưng thiếu hình ảnh minh họa cụ thể cho từng vị trí.',
+              'Có bộ Tiêu chuẩn 5S bằng hình ảnh Trước – Sau (Before/After) và bảng kiểm (Checklist) tại từng khu vực.',
+              'Tích hợp tiêu chuẩn 5S vào Standard Work (Thao tác chuẩn) hàng ngày; quy định rõ tần suất và người chịu trách nhiệm.',
+              'Hệ thống tiêu chuẩn 5S trực quan, tự giải thích (Self-explaining), được cập nhật liên tục sau mỗi cải tiến Kaizen.'
+            ]
+          },
+          {
+            id: '5s_5',
+            name: '5. Sẵn sàng (Shitsuke) & Audit 5S',
+            levels: [
+              'Nhân viên coi 5S là việc làm thêm đối phó; không có hoạt động đánh giá (Audit) 5S.',
+              'Ban 5S thỉnh thoảng đi nhắc nhở cảm tính; chưa có thang điểm Audit thống nhất.',
+              'Duy trì Audit 5S chéo hàng tuần/tháng với bảng điểm chuẩn và công khai kết quả trên bảng tin.',
+              'Audit 5S đi sâu vào hành vi và nguyên nhân gốc; các điểm không phù hợp được đóng đúng hạn; nhân viên tự giác tuân thủ.',
+              '5S trở thành văn hóa tự nhiên (Shitsuke): mọi thành viên tự nhắc nhở nhau, duy trì điểm Audit >90% bền vững.'
+            ]
+          },
+          {
+            id: '5s_6',
+            name: '6. An toàn & Ergonomics tại hiện trường',
+            levels: [
+              'Lối thoát hiểm, tủ điện, bình chữa cháy bị che khuất; dây điện/ống khí vắt ngang lối đi; thao tác gò bó.',
+              'Có trang bị BHLĐ cơ bản nhưng việc tuân thủ chưa đều; vẫn còn điểm mù hoặc nguy cơ vấp ngã.',
+              'Đảm bảo thông thoáng lối thoát hiểm, PCCC, tủ điện; nhận diện các mối nguy (KYT) và biển cảnh báo an toàn.',
+              'Cải thiện Ergonomics (tầm với, chiều cao bàn thao tác, giảm cúi gập/nâng nặng); không có tai nạn/suýt bị (Near-miss) lặp lại.',
+              'Môi trường làm việc an toàn chủ động (Zero Accident), thiết kế công thái học tối ưu giúp giảm mệt mỏi và tăng năng suất.'
+            ]
+          }
+        ]
+      },
+      'kaizen': {
+        id: 'kaizen',
+        name: 'Hệ thống Kaizen',
+        shortName: 'Kaizen',
+        fullTitle: '2. Hệ thống Kaizen (Continuous Improvement)',
+        objective: 'Mục tiêu cốt lõi Kaizen: Khơi dậy tư duy nhận diện 8 loại lãng phí (8 Wastes) ở mọi nhân viên tuyến đầu, đơn giản hóa kênh tiếp nhận ý tưởng, giải quyết vấn đề bằng PDCA & 5 Whys, triển khai nhanh Quick Wins và nhân rộng ngang (Yokoten).',
+        criteria: [
+          {
+            id: 'kz_1',
+            name: '1. Nhận diện 8 loại lãng phí (8 Wastes)',
+            levels: [
+              'Nhân viên và quản lý tuyến đầu chưa được đào tạo về 8 Wastes (DOWNTIME); coi bất cập là bình thường.',
+              'Chỉ nhận diện được các lãng phí dễ thấy như phế phẩm rõ ràng hoặc chờ đợi vật tư lớn.',
+              'Đã đào tạo nhận diện 8 Wastes; tổ chức các buổi "Waste Walk" tìm điểm bất hợp lý tại hiện trường.',
+              'Đội ngũ chủ động phát hiện các lãng phí ẩn (thao tác thừa, di chuyển thừa, tồn kho trung gian, chờ duyệt).',
+              'Tư duy "săn tìm lãng phí" (Waste Hunting) diễn ra hàng ngày ở mọi cấp; lãng phí được lượng hóa thành chi phí/thời gian.'
+            ]
+          },
+          {
+            id: 'kz_2',
+            name: '2. Kênh đề xuất & Tiếp nhận ý tưởng',
+            levels: [
+              'Không có kênh tiếp nhận ý tưởng cải tiến; nhân viên ngại góp ý hoặc không biết gửi cho ai.',
+              'Có hòm thư góp ý truyền thống nhưng thủ tục rườm rà, ít người gửi và phản hồi rất chậm.',
+              'Có phiếu Kaizen đơn giản (1 trang) hoặc bảng Kaizen tại tổ; mọi ý tưởng đều được ghi nhận và phản hồi trong 7 ngày.',
+              'Áp dụng mô hình "Just Do It" cho cải tiến nhỏ; tỷ lệ nhân viên tham gia gửi ý tưởng đạt trên 50%/quý.',
+              'Hệ thống đề xuất Kaizen số hóa/trực quan cực kỳ thuận tiện; 100% nhân viên tham gia đóng góp cải tiến liên tục.'
+            ]
+          },
+          {
+            id: 'kz_3',
+            name: '3. Phân tích nguyên nhân gốc rễ (5 Whys & PDCA)',
+            levels: [
+              'Xử lý sự cố theo kiểu "chữa cháy" tạm thời; lỗi cũ lặp đi lặp lại; hay quy trách nhiệm cho cá nhân.',
+              'Có họp rút kinh nghiệm khi có sự cố lớn nhưng phân tích hời hợt, dừng ở nguyên nhân bề mặt.',
+              'Áp dụng công cụ 5 Whys và chu trình PDCA cho các vấn đề chất lượng/năng suất lặp lại.',
+              'Phân tích nguyên nhân gốc dựa trên dữ liệu thực tế tại Gemba; có biện pháp chống tái phát (Poka-Yoke) rõ ràng.',
+              'Thành thạo PDCA, 5 Whys, Fishbone ở cấp tổ trưởng; giải quyết triệt để vấn đề từ hệ thống và quy trình.'
+            ]
+          },
+          {
+            id: 'kz_4',
+            name: '4. Tốc độ triển khai Quick Wins',
+            levels: [
+              'Ý tưởng hay nằm trên giấy nhiều tháng không được triển khai vì chờ ngân sách hoặc phê duyệt phức tạp.',
+              'Chỉ tập trung các dự án lớn tốn kém; bỏ qua các cải tiến nhỏ chi phí thấp nhưng hiệu quả ngay.',
+              'Phân luồng rõ Quick Wins (triển khai trong 7–14 ngày với ngân sách nhỏ tại tổ) và dự án Kaizen lớn.',
+              'Tổ trưởng được trao quyền và vật tư cơ bản để thực hiện ngay các Kaizen Before–After trong vòng 1 tuần.',
+              'Tốc độ chuyển hóa ý tưởng thành hiện thực cực nhanh; duy trì nhịp độ hoàn thành Kaizen ổn định hàng tuần.'
+            ]
+          },
+          {
+            id: 'kz_5',
+            name: '5. Chuẩn hóa & Nhân rộng (Yokoten)',
+            levels: [
+              'Cải tiến xong chỉ áp dụng cục bộ một vài ngày rồi quay lại cách làm cũ; mỗi tổ làm một kiểu.',
+              'Có lưu hồ sơ cải tiến nhưng chưa cập nhật vào quy trình chuẩn (SOP) và chưa chia sẻ sang khu vực khác.',
+              'Cập nhật Standard Work sau mỗi Kaizen thành công; tổ chức chia sẻ kết quả trong các buổi họp giao ban.',
+              'Thực hiện Yokoten (nhân rộng ngang) có hệ thống sang các chuyền/kho/bộ phận tương tự kèm kiểm tra xác nhận.',
+              'Văn hóa học hỏi và nhân rộng Yokoten tự động; chuẩn mới được khóa chặt (Lock-in) và cải tiến tiếp nối.'
+            ]
+          },
+          {
+            id: 'kz_6',
+            name: '6. Ghi nhận & Khen thưởng',
+            levels: [
+              'Không có hình thức ghi nhận hay khen thưởng cho hoạt động cải tiến; làm tốt hay không cũng như nhau.',
+              'Chỉ khen thưởng cuối năm cho một vài sáng kiến lớn mang tính hình thức.',
+              'Có bảng vinh danh "Kaizen of the Month" và phần thưởng động viên kịp thời cho các nhóm có cải tiến tốt.',
+              'Gắn tiêu chí tham gia Kaizen vào đánh giá năng lực và thi đua hàng tháng; lãnh đạo trực tiếp chúc mừng tại hiện trường.',
+              'Động lực nội tại mạnh mẽ: nhân viên tự hào khi giải quyết được khó khăn trong công việc của chính mình.'
+            ]
+          }
+        ]
+      },
+      'gemba': {
+        id: 'gemba',
+        name: 'Hệ thống Gemba Walk',
+        shortName: 'Gemba Walk',
+        fullTitle: '3. Hệ thống Gemba Walk (Go & See Leadership)',
+        objective: 'Mục tiêu cốt lõi Gemba Walk: Đưa lãnh đạo và quản lý rời phòng họp xuống hiện trường (Go & See) theo lịch chuẩn, quan sát quy trình bằng con mắt Lean, đặt câu hỏi tôn trọng tuyến đầu, điều hành qua bảng trực quan SQDCM và theo dõi Action Log đến cùng.',
+        criteria: [
+          {
+            id: 'gb_1',
+            name: '1. Tần suất & Lịch trình Gemba Walk',
+            levels: [
+              'Quản lý chủ yếu ngồi phòng họp, chỉ xuống hiện trường khi có sự cố nghiêm trọng hoặc tiếp khách.',
+              'Có đi xuống xưởng/kho nhưng ngẫu hứng, không có lịch cố định, dễ bị hủy khi bận họp.',
+              'Thiết lập lịch Gemba Walk chuẩn (Leader Standard Work): tổ trưởng hàng ngày, quản lý cấp trung 2–3 lần/tuần, GĐ hàng tuần.',
+              'Tỷ lệ tuân thủ lịch Gemba Walk đạt ≥ 85%; lộ trình đi theo dòng chảy giá trị (từ đầu vào đến đầu ra).',
+              'Gemba Walk là nhịp đập quản trị không thể thiếu ở mọi cấp lãnh đạo với tỷ lệ tuân thủ >95%.'
+            ]
+          },
+          {
+            id: 'gb_2',
+            name: '2. Trọng tâm quan sát quy trình',
+            levels: [
+              'Đi xuống hiện trường như đi thanh tra, bới lỗi cá nhân hoặc chỉ nhìn lướt qua bề mặt.',
+              'Tập trung kiểm tra tiến độ đơn hàng/sản lượng mà bỏ qua điều kiện vận hành, 5S, an toàn và thao tác chuẩn.',
+              'Có checklist trọng tâm quan sát theo từng chủ đề (An toàn, 5S, Standard Work, Dòng chảy, Bất thường).',
+              'Quan sát sâu quy trình (Process) thay vì phán xét con người; nhận diện ngay sự sai lệch so với trạng thái chuẩn.',
+              'Kết hợp nhuần nhuyễn Gemba Walk với huấn luyện tư duy Lean, giúp đội ngũ tự nhìn ra vấn đề của quy trình.'
+            ]
+          },
+          {
+            id: 'gb_3',
+            name: '3. Kỹ năng đặt câu hỏi & Tương tác tuyến đầu',
+            levels: [
+              'Quản lý hay quát mắng, áp đặt mệnh lệnh một chiều; nhân viên tuyến đầu lo lắng, né tránh khi thấy sếp.',
+              'Chủ yếu nói và chỉ đạo; ít lắng nghe khó khăn thực tế từ người trực tiếp thao tác.',
+              'Áp dụng nguyên tắc "Show Respect" (Tôn trọng con người): chào hỏi, lắng nghe và hỏi câu hỏi mở ("Cái gì / Tại sao / Như thế nào").',
+              'Đặt câu hỏi gợi mở giúp nhân viên tự phân tích nguyên nhân và đề xuất giải pháp cải tiến ngay tại chỗ.',
+              'Tạo dựng niềm tin tâm lý vững chắc: tuyến đầu chủ động báo cáo vấn đề (Bad news first) và cùng quản lý tháo gỡ.'
+            ]
+          },
+          {
+            id: 'gb_4',
+            name: '4. Quản lý trực quan (SQDCM / Tier Board)',
+            levels: [
+              'Không có bảng quản lý trực quan tại hiện trường; dữ liệu nằm rời rạc trên file Excel hoặc sổ tay.',
+              'Có bảng thông tin nhưng số liệu cũ, cập nhật chậm, chỉ dùng để trang trí.',
+              'Thiết lập bảng SQDCM / Tier Board tại từng tổ, cập nhật chỉ số An toàn – Chất lượng – Giao hàng – Chi phí – Tinh thần hàng ngày.',
+              'Tổ chức họp đứng đầu ca (Tier 1 Meeting 10–15 phút) trước bảng trực quan để rà soát bất thường và phân công ngay.',
+              'Hệ thống bảng trực quan liên thông đa cấp (Tier 1 → Tier 2 → Tier 3), phản ánh tức thời sức khỏe vận hành.'
+            ]
+          },
+          {
+            id: 'gb_5',
+            name: '5. Ghi nhận & Đóng Action Log',
+            levels: [
+              'Nhắc miệng tại hiện trường rồi quên luôn; không có sổ hay bảng theo dõi các vấn đề đã phát hiện.',
+              'Có ghi chép vào sổ cá nhân nhưng thiếu người phụ trách rõ ràng và không có hạn hoàn thành.',
+              'Mọi vấn đề phát hiện trong Gemba Walk được ghi lên bảng Action Log (Vấn đề – Người chịu trách nhiệm – Deadline – Trạng thái).',
+              'Rà soát Action Log vào đầu buổi Gemba Walk tiếp theo; tỷ lệ đóng hành động đúng hạn đạt ≥ 85%.',
+              'Hệ thống khép kín hoàn toàn: phát hiện tại Gemba → phân tích gốc rễ → hành động → kiểm chứng hiệu quả tại Gemba.'
+            ]
+          },
+          {
+            id: 'gb_6',
+            name: '6. Vai trò Coaching của Lãnh đạo',
+            levels: [
+              'Lãnh đạo coi 5S/Kaizen là việc của cấp dưới hoặc phòng Lean; bản thân không tuân thủ quy định tại hiện trường.',
+              'Có phát biểu ủng hộ trong cuộc họp nhưng thiếu hành động đồng hành thực tế và nguồn lực hỗ trợ.',
+              'Lãnh đạo tuân thủ nghiêm ngặt quy định BHLĐ, lối đi, 5S khi vào hiện trường; trực tiếp chủ trì Gemba định kỳ.',
+              'Lãnh đạo đích thân huấn luyện (Coaching) quản lý cấp trung, phê duyệt nhanh nguồn lực tháo gỡ điểm nghẽn cho tuyến đầu.',
+              'Lãnh đạo là hình mẫu văn hóa Lean: nhất quán lời nói và hành động, truyền cảm hứng cải tiến bền vững toàn tổ chức.'
+            ]
+          }
+        ]
+      }
+    };
+
+    // ==================== 2. DỮ LIỆU BỐI CẢNH & MẪU HÀNH ĐỘNG 30-60-90 ====================
+    const ORG_CONTEXT_META = {
+      manufacturing: {
+        label: 'Sản xuất / Nhà máy',
+        areaExample: 'chuyền lắp ráp, khu vực máy gia công, kho vật tư chuyền',
+        ownerDefault: 'Quản đốc / Tổ trưởng SX & Lean Team',
+        quickWinHint: 'kẻ vạch sàn khu vực bán thành phẩm, bảng bóng dụng cụ (Shadow Board) tại bàn thao tác'
+      },
+      logistics: {
+        label: 'Kho vận / Logistics',
+        areaExample: 'khu vực nhập/xuất hàng (Staging), kệ lưu trữ, khu sạc xe nâng',
+        ownerDefault: 'Trưởng kho / Giám sát vận hành',
+        quickWinHint: 'đánh mã địa chỉ kệ trực quan, phân luồng xe nâng – người đi bộ, chuẩn hóa khu đóng gói'
+      },
+      office: {
+        label: 'Văn phòng / Dịch vụ',
+        areaExample: 'khu vực làm việc chung, kho văn phòng phẩm, hệ thống lưu trữ file số (Digital 5S)',
+        ownerDefault: 'Trưởng phòng Hành chính / Trưởng bộ phận',
+        quickWinHint: 'sàng lọc hồ sơ giấy & thư mục dùng chung, chuẩn hóa bàn làm việc Clean Desk, bảng Kanban công việc'
+      },
+      lab: {
+        label: 'Phòng Lab / Y tế',
+        areaExample: 'khu vực tiếp nhận mẫu, tủ hóa chất/vật tư tiêu hao, khu thiết bị xét nghiệm',
+        ownerDefault: 'Trưởng khoa / Quản lý chất lượng Lab',
+        quickWinHint: 'dán nhãn cảnh báo & hạn sử dụng FIFO, chuẩn hóa khay dụng cụ theo quy trình chuẩn'
+      }
+    };
+
+    const CRITERION_ACTIONS = {
+      // 6 Hành động nền tảng Văn hóa & Sẵn sàng
+      'cul_1': {
+        phase: 30,
+        pillar: 'culture',
+        owner: 'Ban Giám đốc & Quản lý cấp trung',
+        text: 'Thiết lập cam kết làm gương của Lãnh đạo: đưa lịch Gemba Walk hàng tuần vào Leader Standard Work và trực tiếp chủ trì lễ khởi động tại Model Area.'
+      },
+      'cul_2': {
+        phase: 30,
+        pillar: 'culture',
+        owner: 'Ban Giám đốc & Nhân sự',
+        text: 'Thiết lập nguyên tắc Psychological Safety ("Không đổ lỗi cá nhân – Tập trung sửa quy trình") trong mọi buổi Gemba Walk và họp rà soát bất thường.'
+      },
+      'cul_3': {
+        phase: 60,
+        pillar: 'culture',
+        owner: 'Quản lý cấp trung & Lean Team',
+        text: 'Chuyển dịch tư duy từ "chữa cháy" sang ổn định quy trình: yêu cầu phân tích PDCA / 5 Whys cho mọi sự cố lặp lại thay vì xử lý tình huống tạm thời.'
+      },
+      'cul_4': {
+        phase: 60,
+        pillar: 'culture',
+        owner: 'Tổ trưởng & Ban Kaizen',
+        text: 'Kích hoạt cơ chế trao quyền tuyến đầu ("Just Do It"): cho phép nhóm công nhân tự đề xuất và thực hiện các cải tiến nhỏ tại vị trí làm việc.'
+      },
+      'cul_5': {
+        phase: 60,
+        pillar: 'culture',
+        owner: 'Tổ trưởng & Quản đốc',
+        text: 'Củng cố kỷ luật tuân thủ Standard Work: trực quan hóa thao tác chuẩn ngay tại điểm làm việc và huấn luyện kèm cặp hàng ngày đầu ca.'
+      },
+      'cul_6': {
+        phase: 30,
+        pillar: 'culture',
+        owner: 'Ban Giám đốc & Kế hoạch SX',
+        text: 'Cấp phát khung thời gian chuẩn (10 phút Tier 1 đầu ca + 10 phút 5S cuối ca) và quỹ vật tư nhanh giải ngân trong 48 giờ cho Quick Wins.'
+      },
+      // 18 Hành động Hệ thống 5S - Kaizen - Gemba
+      '5s_1': {
+        phase: 30,
+        pillar: '5s',
+        owner: 'Tổ trưởng & Ban 5S',
+        text: 'Tổ chức chiến dịch Red Tag (Thẻ đỏ) tại khu vực trọng điểm: phân loại vật tư/dụng cụ không dùng trong 30 ngày, chuyển về Red Tag Area và xử lý dứt điểm.'
+      },
+      '5s_2': {
+        phase: 30,
+        pillar: '5s',
+        owner: 'Tổ trưởng & Kỹ thuật',
+        text: 'Triển khai Visual Management: kẻ vạch sàn chuẩn màu, đánh địa chỉ kệ/vị trí và lắp đặt Shadow Board (bảng bóng dụng cụ) cho các vị trí thao tác chính.'
+      },
+      '5s_3': {
+        phase: 60,
+        pillar: '5s',
+        owner: 'Tổ trưởng & Bảo trì',
+        text: 'Lập sơ đồ phân vùng vệ sinh (5S Map) và áp dụng "Cleaning = Inspection" 10 phút cuối ca để phát hiện và triệt tiêu nguồn gây bẩn/rò rỉ thiết bị.'
+      },
+      '5s_4': {
+        phase: 60,
+        pillar: '5s',
+        owner: 'Ban 5S & Trưởng bộ phận',
+        text: 'Chụp ảnh chuẩn Trước – Sau (Before/After) cho 100% vị trí trọng điểm, ban hành bảng tiêu chuẩn trực quan và tích hợp vào Standard Work.'
+      },
+      '5s_5': {
+        phase: 90,
+        pillar: '5s',
+        owner: 'Ban Audit 5S & Nhân sự',
+        text: 'Vận hành lịch Audit 5S chéo hàng tuần với thang điểm chuẩn, công khai bảng xếp hạng và gắn kết quả 5S vào thi đua khen thưởng hàng tháng.'
+      },
+      '5s_6': {
+        phase: 30,
+        pillar: '5s',
+        owner: 'Cán bộ An toàn (HSE) & Tổ trưởng',
+        text: 'Rà soát giải phóng 100% lối thoát hiểm, tủ điện, bình PCCC; loại bỏ điểm vấp ngã và cải thiện Ergonomics cho 3 công đoạn thao tác nặng/gò bó nhất.'
+      },
+      'kz_1': {
+        phase: 30,
+        pillar: 'kaizen',
+        owner: 'Lean Champion & Tổ trưởng',
+        text: 'Đào tạo nhận diện 8 Wastes (DOWNTIME) trong 60 phút tại hiện trường và tổ chức "Waste Walk" tìm tối thiểu 10 điểm bất hợp lý/khu vực.'
+      },
+      'kz_2': {
+        phase: 30,
+        pillar: 'kaizen',
+        owner: 'Ban Kaizen & Tổ trưởng',
+        text: 'Thiết lập Bảng Kaizen trực quan tại tổ với phiếu đề xuất 1 trang đơn giản, cam kết phản hồi mọi ý tưởng của nhân viên trong vòng 7 ngày.'
+      },
+      'kz_3': {
+        phase: 60,
+        pillar: 'kaizen',
+        owner: 'Quản lý cấp trung & Kỹ thuật',
+        text: 'Áp dụng biểu mẫu 5 Whys & PDCA giải quyết dứt điểm Top 3 vấn đề chất lượng/năng suất lặp lại nhiều nhất tại hiện trường.'
+      },
+      'kz_4': {
+        phase: 30,
+        pillar: 'kaizen',
+        owner: 'Tổ trưởng & Bảo trì nhanh',
+        text: 'Kích hoạt cơ chế "Quick Wins – Just Do It": hoàn thành tối thiểu 1 cải tiến Before–After giải quyết nỗi đau trực tiếp của công nhân trong 14 ngày đầu.'
+      },
+      'kz_5': {
+        phase: 90,
+        pillar: 'kaizen',
+        owner: 'Trưởng bộ phận & Lean Team',
+        text: 'Tổ chức phiên họp Yokoten (nhân rộng ngang) định kỳ 2 tuần/lần để chuyển giao các Kaizen hiệu quả sang toàn bộ các chuyền/kho tương tự.'
+      },
+      'kz_6': {
+        phase: 90,
+        pillar: 'kaizen',
+        owner: 'Ban Giám đốc & Nhân sự',
+        text: 'Thiết lập góc vinh danh "Kaizen xuất sắc tháng", trao thưởng nóng ngay tại hiện trường và tổ chức ngày hội chia sẻ cải tiến (Kaizen Showcase).'
+      },
+      'gb_1': {
+        phase: 30,
+        pillar: 'gemba',
+        owner: 'Ban Giám đốc & Quản lý cấp trung',
+        text: 'Ban hành lịch Gemba Walk cố định hàng tuần (Leader Standard Work) theo lộ trình dòng chảy giá trị, không hủy lịch vì họp hành chính.'
+      },
+      'gb_2': {
+        phase: 60,
+        pillar: 'gemba',
+        owner: 'Quản lý các cấp',
+        text: 'Sử dụng Thẻ quan sát Gemba (Observation Card) tập trung kiểm tra quy trình (An toàn, 5S, Standard Work, Bất thường) thay vì bắt lỗi cá nhân.'
+      },
+      'gb_3': {
+        phase: 60,
+        pillar: 'gemba',
+        owner: 'Lãnh đạo & Quản lý tuyến đầu',
+        text: 'Thực hành nguyên tắc "Go & See, Ask Why, Show Respect": đặt câu hỏi mở lắng nghe khó khăn từ người thao tác trực tiếp trong mỗi chuyến Gemba.'
+      },
+      'gb_4': {
+        phase: 30,
+        pillar: 'gemba',
+        owner: 'Tổ trưởng & Lean Team',
+        text: 'Lắp đặt Bảng quản lý trực quan SQDCM / Tier Board tại từng khu vực và duy trì họp đứng đầu ca 10 phút rà soát chỉ số & bất thường.'
+      },
+      'gb_5': {
+        phase: 60,
+        pillar: 'gemba',
+        owner: 'Thư ký Gemba & Trưởng bộ phận',
+        text: 'Triển khai bảng Action Log ngay tại hiện trường ghi nhận vấn đề từ Gemba Walk (Người phụ trách + Deadline) và rà soát tỷ lệ đóng ≥ 85%.'
+      },
+      'gb_6': {
+        phase: 90,
+        pillar: 'gemba',
+        owner: 'Ban Giám đốc',
+        text: 'Lãnh đạo cấp cao trực tiếp Coaching quản lý cấp trung tại Gemba, phê duyệt nhanh nguồn lực tháo gỡ điểm nghẽn và đánh giá tổng kết chu kỳ 90 ngày.'
+      }
+    };
+
+    // ==================== 3. TRẠNG THÁI ỨNG DỤNG ====================
+    const STORAGE_KEY = 'lean_culture_5s_kaizen_gemba_v2';
+
+    let state = {
+      currentStep: 1,
+      currentPillar: '5s',
+      scores: {},
+      reassessScores: {},
+      orgType: 'manufacturing',
+      targetScore: 3.5,
+      customPriorities: {},
+      completedTasks: {},
+      customTasks: [],
+      roadmapFilter: 'all',
+      student: { name: '', cls: '', org: '' },
+      isSample: false,
+      kpis: {
+        audit5s: '',
+        kaizenCount: '',
+        gembaRate: '',
+        actionClose: ''
+      }
+    };
+
+    // ==================== 4. LƯU TRỮ & THÔNG BÁO ====================
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Không thể tải dữ liệu đã lưu:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Không thể lưu dữ liệu:', e);
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success'
+        ? 'bg-[#0B3B68] text-white border-[#16A34A]'
+        : type === 'warning'
+        ? 'bg-[#EA580C] text-white border-orange-300'
+        : 'bg-slate-800 text-white border-slate-600';
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-lg border-l-4 text-xs sm:text-sm font-medium transition-all duration-300 ${bgClass}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // ==================== 5. TÍNH TOÁN ĐIỂM SỐ (24 TIÊU CHÍ) ====================
+    function getAllCriteria() {
+      return [
+        ...CULTURE_PILLAR.criteria.map(c => ({ ...c, pillarId: 'culture', pillarName: 'Văn hóa' })),
+        ...PILLARS['5s'].criteria.map(c => ({ ...c, pillarId: '5s', pillarName: '5S' })),
+        ...PILLARS['kaizen'].criteria.map(c => ({ ...c, pillarId: 'kaizen', pillarName: 'Kaizen' })),
+        ...PILLARS['gemba'].criteria.map(c => ({ ...c, pillarId: 'gemba', pillarName: 'Gemba Walk' }))
+      ];
+    }
+
+    function getPillarStats(pillarId, scoreSource = state.scores) {
+      const criteria = pillarId === 'culture' ? CULTURE_PILLAR.criteria : PILLARS[pillarId].criteria;
+      let sum = 0;
+      let count = 0;
+      criteria.forEach(c => {
+        const val = Number(scoreSource[c.id]);
+        if (val >= 1 && val <= 5) {
+          sum += val;
+          count++;
+        }
+      });
+      const avg = count > 0 ? +(sum / count).toFixed(2) : null;
+      return { avg, count, total: criteria.length };
+    }
+
+    function getOverallStats(scoreSource = state.scores) {
+      const cul = getPillarStats('culture', scoreSource);
+      const s5 = getPillarStats('5s', scoreSource);
+      const kz = getPillarStats('kaizen', scoreSource);
+      const gb = getPillarStats('gemba', scoreSource);
+      const totalCount = cul.count + s5.count + kz.count + gb.count;
+
+      const sysCount = s5.count + kz.count + gb.count;
+      let sysSum = 0;
+      [...PILLARS['5s'].criteria, ...PILLARS['kaizen'].criteria, ...PILLARS['gemba'].criteria].forEach(c => {
+        const val = Number(scoreSource[c.id]);
+        if (val >= 1 && val <= 5) sysSum += val;
+      });
+      const sysAvg = sysCount > 0 ? +(sysSum / sysCount).toFixed(2) : null;
+
+      let sum = 0;
+      Object.values(scoreSource).forEach(v => {
+        if (Number(v) >= 1 && Number(v) <= 5) sum += Number(v);
+      });
+      const avg = totalCount > 0 ? +(sum / totalCount).toFixed(2) : null;
+
+      return { cul, s5, kz, gb, sysCount, sysAvg, totalCount, avg };
+    }
+
+    function getCultureArchetype(cultureScore) {
+      if (cultureScore === null || cultureScore === undefined) {
+        return {
+          level: 0,
+          badgeCls: 'bg-slate-100 text-slate-600 border-slate-300',
+          title: 'Chưa chấm điểm Sẵn sàng & Văn hóa',
+          summary: 'Hãy chấm điểm 6 tiêu chí Văn hóa & Sẵn sàng ở bảng trên để hệ thống xác định phương pháp triển khai phù hợp.',
+          approach: 'Khuyến nghị chấm đủ 6 tiêu chí văn hóa trước khi lập kế hoạch triển khai 5S – Kaizen – Gemba.',
+          scope: 'Chưa xác định (chờ dữ liệu Bước 1)',
+          governance: 'Chưa xác định (chờ dữ liệu Bước 1)',
+          lever: 'Chưa xác định (chờ dữ liệu Bước 1)'
+        };
+      }
+      if (cultureScore < 2.0) {
+        return {
+          level: 1,
+          badgeCls: 'bg-red-50 text-red-700 border-red-200',
+          title: 'Cấp 1 – Văn hóa Chữa cháy & Đối phó (Firefighting & Reactive)',
+          summary: 'Tổ chức đang vận hành dựa vào xử lý sự vụ, tâm lý sợ sai còn cao và thiếu thói quen tuân thủ chuẩn.',
+          approach: 'Không triển khai đại trà toàn công ty. Bắt buộc chọn 1 khu vực mẫu nhỏ (Pilot / Model Area), huấn luyện Lãnh đạo đi Gemba trước và làm Quick Wins giải quyết nỗi đau trực tiếp của công nhân để tạo niềm tin.',
+          scope: 'Pilot / Model Area tại 1 tổ/chuyền điểm nóng (tuyệt đối không dàn trải toàn công ty).',
+          governance: 'Top-down làm gương + Gemba Coaching cho Lãnh đạo trước khi yêu cầu tuyến đầu.',
+          lever: 'Tháo gỡ nỗi đau trực tiếp của công nhân (Quick Wins thiết bị/ergonomics) trước khi siết Audit.'
+        };
+      }
+      if (cultureScore < 3.0) {
+        return {
+          level: 2,
+          badgeCls: 'bg-orange-50 text-[#EA580C] border-orange-200',
+          title: 'Cấp 2 – Văn hóa Tuân thủ Hành chính (Compliance-Driven)',
+          summary: 'Nhân viên làm theo chỉ đạo từ trên xuống nhưng dễ quay về thói quen cũ khi thiếu người giám sát.',
+          approach: 'Triển khai theo từng đợt cuốn chiếu (Wave Rollout), kết hợp cấu trúc cứng (Leader Standard Work, bảng SQDCM, Audit 5S) với ghi nhận khen thưởng kịp thời để chuyển từ "bị ép làm" sang "chủ động làm".',
+          scope: 'Triển khai cuốn chiếu theo từng đợt (Wave Rollout: 2–3 khu vực/đợt) sau khi khóa chuẩn.',
+          governance: 'Kết hợp cấu trúc cứng (Leader Standard Work + Bảng SQDCM) với họp Tier 1 hàng ngày.',
+          lever: 'Chuẩn hóa trực quan Before/After kèm ghi nhận khen thưởng nóng để tạo động lực.'
+        };
+      }
+      if (cultureScore < 4.0) {
+        return {
+          level: 3,
+          badgeCls: 'bg-blue-50 text-[#0B3B68] border-blue-200',
+          title: 'Cấp 3 – Văn hóa Cải tiến Có Hệ thống (Structured Improvement)',
+          summary: 'Nền tảng quản trị và sự hợp tác tuyến đầu đã hình thành tốt, sẵn sàng mở rộng hệ thống cải tiến.',
+          approach: 'Mở rộng đồng bộ 5S – Kaizen – Gemba toàn đơn vị, trao quyền đội nhóm tự giải quyết vấn đề bằng 5 Whys/PDCA và thiết lập cơ chế nhân rộng ngang (Yokoten).',
+          scope: 'Mở rộng đồng bộ toàn đơn vị (Site-wide Rollout) trên cả 3 trụ cột 5S – Kaizen – Gemba.',
+          governance: 'Đồng quản trị tuyến đầu: trao quyền nhóm tự chủ giải quyết vấn đề bằng 5 Whys & PDCA.',
+          lever: 'Chuẩn hóa quy trình, mở rộng kênh đề xuất Kaizen và kích hoạt nhân rộng ngang (Yokoten).'
+        };
+      }
+      return {
+        level: 4,
+        badgeCls: 'bg-[#ECFDF5] text-[#16A34A] border-[#86EFAC]',
+        title: 'Cấp 4 – Văn hóa Lean Tự giác & Học hỏi (Self-Sustaining Lean Culture)',
+        summary: 'Tâm lý an toàn cao, lãnh đạo làm gương và tuyến đầu chủ động cải tiến liên tục mỗi ngày.',
+        approach: 'Tích hợp cải tiến liên tục vào vận hành hàng ngày, hướng tới mục tiêu Zero Defects / Flow tối ưu và chia sẻ chuẩn mực giữa các nhà máy/bộ phận.',
+        scope: 'Toàn diện & Liên phòng ban (Cross-functional Value Stream & Multi-site Yokoten).',
+        governance: 'Lãnh đạo định hướng chiến lược & Coaching; tuyến đầu tự vận hành cải tiến hàng ngày.',
+        lever: 'Tối ưu dòng chảy (One-piece flow), Poka-Yoke ngăn ngừa lỗi và chia sẻ chuẩn mực xuất sắc.'
+      };
+    }
+
+    function getMaturityBadge(score) {
+      if (score === null || score === undefined) {
+        return { label: 'Chưa chấm điểm', cls: 'bg-slate-100 text-slate-500 border-slate-200' };
+      }
+      if (score < 2.0) {
+        return { label: 'Cấp 1: Tự phát (<2.0)', cls: 'bg-red-50 text-red-700 border-red-200' };
+      }
+      if (score < 3.0) {
+        return { label: 'Cấp 2: Khởi động (2.0–2.9)', cls: 'bg-orange-50 text-[#EA580C] border-orange-200' };
+      }
+      if (score < 4.0) {
+        return { label: 'Cấp 3: Chuẩn hóa (3.0–3.9)', cls: 'bg-blue-50 text-[#0B3B68] border-blue-200' };
+      }
+      return { label: 'Cấp 4: Văn hóa (≥4.0)', cls: 'bg-[#ECFDF5] text-[#16A34A] border-[#86EFAC]' };
+    }
+
+    // ==================== 6. HEADER & ĐIỀU HƯỚNG 4 BƯỚC ====================
+    function updateHeaderSummary() {
+      const stats = getOverallStats();
+      document.getElementById('header-score-culture').textContent = stats.cul.avg !== null ? `${stats.cul.avg.toFixed(1)} / 5.0` : '— / 5.0';
+      document.getElementById('header-score-5s').textContent = stats.s5.avg !== null ? `${stats.s5.avg.toFixed(1)} / 5.0` : '— / 5.0';
+      document.getElementById('header-score-kaizen').textContent = stats.kz.avg !== null ? `${stats.kz.avg.toFixed(1)} / 5.0` : '— / 5.0';
+      document.getElementById('header-score-gemba').textContent = stats.gb.avg !== null ? `${stats.gb.avg.toFixed(1)} / 5.0` : '— / 5.0';
+      document.getElementById('header-progress-text').textContent = `${stats.totalCount}/24 tiêu chí`;
+
+      document.getElementById('tab-badge-1').textContent = `${stats.cul.count}/6`;
+      document.getElementById('tab-badge-2').textContent = `${stats.sysCount}/18`;
+
+      ['5s', 'kaizen', 'gemba'].forEach(pid => {
+        const pStat = getPillarStats(pid);
+        const badge = document.getElementById(`pillar-count-${pid}`);
+        if (badge) badge.textContent = `${pStat.count}/${pStat.total}`;
+      });
+    }
+
+    function switchStep(stepNum) {
+      state.currentStep = stepNum;
+      saveState();
+
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`tab-step-${i}`);
+        const sec = document.getElementById(`section-step-${i}`);
+        if (i === stepNum) {
+          btn.className = 'step-tab flex items-center justify-between px-4 py-3 rounded-lg text-left font-bold text-sm transition-colors border bg-[#EA580C] text-white border-[#EA580C] cursor-pointer';
+          sec.classList.remove('hidden');
+        } else {
+          btn.className = 'step-tab flex items-center justify-between px-4 py-3 rounded-lg text-left font-semibold text-sm transition-colors border bg-white/10 hover:bg-white/20 text-white border-white/20 cursor-pointer';
+          sec.classList.add('hidden');
+        }
+      }
+
+      if (stepNum === 1) renderStep1Culture();
+      if (stepNum === 2) renderStep2SystemMatrix();
+      if (stepNum === 3) renderStep3StrategyAndGap();
+      if (stepNum === 4) renderStep4RoadmapAndReview();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 7. BƯỚC 1: SẴN SÀNG & VĂN HÓA DOANH NGHIỆP ====================
+    function renderStep1Culture() {
+      const tbody = document.getElementById('culture-rubric-tbody');
+      tbody.innerHTML = '';
+
+      CULTURE_PILLAR.criteria.forEach(criterion => {
+        const selectedLevel = Number(state.scores[criterion.id]) || 0;
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/40';
+
+        const tdTitle = document.createElement('td');
+        tdTitle.className = 'p-3.5 align-top border-r border-slate-200 bg-slate-50/60 font-semibold text-slate-800';
+        tdTitle.innerHTML = `
+          <div>${criterion.name}</div>
+          <div class="mt-2 text-xs font-medium ${selectedLevel ? 'text-[#16A34A]' : 'text-slate-400'}">
+            ${selectedLevel ? `✓ Đã chọn: Mức ${selectedLevel}` : 'Chưa chọn mức'}
+          </div>
+        `;
+        tr.appendChild(tdTitle);
+
+        criterion.levels.forEach((desc, idx) => {
+          const levelNum = idx + 1;
+          const isSelected = selectedLevel === levelNum;
+          const td = document.createElement('td');
+          td.className = 'p-2 align-top border-r border-slate-200 last:border-r-0';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.onclick = () => toggleScoreStep1(criterion.id, levelNum);
+          btn.className = isSelected
+            ? 'w-full h-full min-h-[112px] text-left p-3 rounded-lg border-2 border-[#16A34A] bg-[#ECFDF5] transition-colors cursor-pointer flex flex-col justify-between'
+            : 'w-full h-full min-h-[112px] text-left p-3 rounded-lg border border-slate-200 bg-white hover:border-[#0B3B68] hover:bg-slate-50 transition-colors cursor-pointer flex flex-col justify-between';
+
+          const badgeCls = isSelected
+            ? 'bg-[#16A34A] text-white'
+            : 'bg-slate-100 text-slate-700';
+
+          btn.innerHTML = `
+            <div class="flex items-start gap-2">
+              <span class="shrink-0 w-5 h-5 rounded text-xs font-bold flex items-center justify-center mt-0.5 ${badgeCls}">
+                ${levelNum}
+              </span>
+              <span class="text-xs leading-relaxed ${isSelected ? 'text-slate-900 font-medium' : 'text-slate-600'}">
+                ${desc}
+              </span>
+            </div>
+          `;
+          td.appendChild(btn);
+          tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+      });
+
+      renderCultureProfileCard();
+      updateHeaderSummary();
+    }
+
+    function toggleScoreStep1(criterionId, levelNum) {
+      if (state.scores[criterionId] === levelNum) {
+        delete state.scores[criterionId];
+      } else {
+        state.scores[criterionId] = levelNum;
+      }
+      saveState();
+      renderStep1Culture();
+    }
+
+    function clearCultureScores() {
+      CULTURE_PILLAR.criteria.forEach(c => delete state.scores[c.id]);
+      saveState();
+      renderStep1Culture();
+      showToast('Đã xóa điểm đánh giá Sẵn sàng & Văn hóa (Bước 1).', 'warning');
+    }
+
+    function renderCultureProfileCard() {
+      const culStat = getPillarStats('culture');
+      const arch = getCultureArchetype(culStat.avg);
+      const card = document.getElementById('culture-profile-card');
+
+      card.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">
+              Kết quả chẩn đoán tức thời • Bước 1
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-[#0B3B68] mt-0.5">
+              Hồ sơ Văn hóa &amp; Mức độ Sẵn sàng hiện tại
+            </h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="px-3.5 py-1.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-sm font-extrabold text-[#0B3B68]">
+              Điểm Văn hóa: ${culStat.avg !== null ? `${culStat.avg.toFixed(2)} / 5.0` : '— / 5.0'} (${culStat.count}/6)
+            </div>
+            <span class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold border ${arch.badgeCls}">
+              ${arch.title}
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-5 text-sm text-slate-700 leading-relaxed">
+            <p class="font-semibold text-slate-900 mb-1">Nhận diện đặc điểm tổ chức:</p>
+            <p>${arch.summary}</p>
+          </div>
+          <div class="lg:col-span-7 bg-[#ECFDF5] border border-[#86EFAC] rounded-lg p-4 text-sm text-slate-800">
+            <div class="font-bold text-[#16A34A] mb-1">Khuyến nghị cách thức triển khai 5S – Kaizen – Gemba:</div>
+            <p class="leading-relaxed">${arch.approach}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== 8. BƯỚC 2: CHẨN ĐOÁN 5S - KAIZEN - GEMBA ====================
+    function switchPillar(pillarId) {
+      state.currentPillar = pillarId;
+      saveState();
+      renderStep2SystemMatrix();
+    }
+
+    function renderStep2SystemMatrix() {
+      const pid = state.currentPillar;
+      const pillar = PILLARS[pid];
+
+      ['5s', 'kaizen', 'gemba'].forEach(id => {
+        const btn = document.getElementById(`pillar-btn-${id}`);
+        const badge = document.getElementById(`pillar-count-${id}`);
+        if (id === pid) {
+          btn.className = 'pillar-tab px-4 py-2.5 rounded-lg text-sm font-bold border transition-colors cursor-pointer flex items-center gap-2 bg-[#0B3B68] text-white border-[#0B3B68]';
+          badge.className = 'text-xs px-2 py-0.5 rounded-full bg-white/20 text-white';
+        } else {
+          btn.className = 'pillar-tab px-4 py-2.5 rounded-lg text-sm font-semibold border transition-colors cursor-pointer flex items-center gap-2 bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200';
+          badge.className = 'text-xs px-2 py-0.5 rounded-full bg-slate-200 text-slate-700';
+        }
+      });
+
+      document.getElementById('pillar-objective-box').textContent = pillar.objective;
+
+      const tbody = document.getElementById('rubric-tbody');
+      tbody.innerHTML = '';
+
+      pillar.criteria.forEach(criterion => {
+        const selectedLevel = Number(state.scores[criterion.id]) || 0;
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/40';
+
+        const tdTitle = document.createElement('td');
+        tdTitle.className = 'p-3.5 align-top border-r border-slate-200 bg-slate-50/60 font-semibold text-slate-800';
+        tdTitle.innerHTML = `
+          <div>${criterion.name}</div>
+          <div class="mt-2 text-xs font-medium ${selectedLevel ? 'text-[#16A34A]' : 'text-slate-400'}">
+            ${selectedLevel ? `✓ Đã chọn: Mức ${selectedLevel}` : 'Chưa chọn mức'}
+          </div>
+        `;
+        tr.appendChild(tdTitle);
+
+        criterion.levels.forEach((desc, idx) => {
+          const levelNum = idx + 1;
+          const isSelected = selectedLevel === levelNum;
+          const td = document.createElement('td');
+          td.className = 'p-2 align-top border-r border-slate-200 last:border-r-0';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.onclick = () => toggleCriterionScore(criterion.id, levelNum);
+          btn.className = isSelected
+            ? 'w-full h-full min-h-[112px] text-left p-3 rounded-lg border-2 border-[#16A34A] bg-[#ECFDF5] transition-colors cursor-pointer flex flex-col justify-between'
+            : 'w-full h-full min-h-[112px] text-left p-3 rounded-lg border border-slate-200 bg-white hover:border-[#0B3B68] hover:bg-slate-50 transition-colors cursor-pointer flex flex-col justify-between';
+
+          const badgeCls = isSelected
+            ? 'bg-[#16A34A] text-white'
+            : 'bg-slate-100 text-slate-700';
+
+          btn.innerHTML = `
+            <div class="flex items-start gap-2">
+              <span class="shrink-0 w-5 h-5 rounded text-xs font-bold flex items-center justify-center mt-0.5 ${badgeCls}">
+                ${levelNum}
+              </span>
+              <span class="text-xs leading-relaxed ${isSelected ? 'text-slate-900 font-medium' : 'text-slate-600'}">
+                ${desc}
+              </span>
+            </div>
+          `;
+          td.appendChild(btn);
+          tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+      });
+
+      const nextBtn = document.getElementById('btn-next-pillar');
+      if (pid === '5s') {
+        nextBtn.textContent = 'Tiếp tục: 2. Hệ thống Kaizen →';
+      } else if (pid === 'kaizen') {
+        nextBtn.textContent = 'Tiếp tục: 3. Hệ thống Gemba Walk →';
+      } else {
+        nextBtn.textContent = 'Xem Bước 3: Chiến lược & Ưu tiên →';
+      }
+
+      updateHeaderSummary();
+    }
+
+    function toggleCriterionScore(criterionId, levelNum) {
+      if (state.scores[criterionId] === levelNum) {
+        delete state.scores[criterionId];
+      } else {
+        state.scores[criterionId] = levelNum;
+      }
+      saveState();
+      renderStep2SystemMatrix();
+    }
+
+    function nextPillarOrStep() {
+      if (state.currentPillar === '5s') {
+        switchPillar('kaizen');
+      } else if (state.currentPillar === 'kaizen') {
+        switchPillar('gemba');
+      } else {
+        switchStep(3);
+      }
+    }
+
+    function fillSampleData() {
+      if (Object.keys(state.scores).length > 0 &&
+          !confirm('Điền ví dụ minh họa sẽ GHI ĐÈ toàn bộ điểm bạn đã chấm. Tiếp tục?')) {
+        return;
+      }
+      state.isSample = true;
+      // Điền mẫu cho cả Bước 1 (Văn hóa ~2.17) và Bước 2 (5S-Kaizen-Gemba ~2.17)
+      state.scores = {
+        'cul_1': 2,
+        'cul_2': 2,
+        'cul_3': 2,
+        'cul_4': 2,
+        'cul_5': 3,
+        'cul_6': 2,
+        '5s_1': 2,
+        '5s_2': 2,
+        '5s_3': 3,
+        '5s_4': 2,
+        '5s_5': 2,
+        '5s_6': 3,
+        'kz_1': 2,
+        'kz_2': 2,
+        'kz_3': 2,
+        'kz_4': 3,
+        'kz_5': 1,
+        'kz_6': 2,
+        'gb_1': 2,
+        'gb_2': 2,
+        'gb_3': 3,
+        'gb_4': 2,
+        'gb_5': 2,
+        'gb_6': 3
+      };
+      saveState();
+      if (state.currentStep === 1) renderStep1Culture();
+      if (state.currentStep === 2) renderStep2SystemMatrix();
+      if (state.currentStep === 3) renderStep3StrategyAndGap();
+      if (state.currentStep === 4) renderStep4RoadmapAndReview();
+      showToast('Đã điền bộ dữ liệu mẫu doanh nghiệp (24/24 tiêu chí). Xem ngay Bước 3 & Bước 4!', 'success');
+    }
+
+    function clearCurrentPillar() {
+      const criteria = PILLARS[state.currentPillar].criteria;
+      criteria.forEach(c => delete state.scores[c.id]);
+      saveState();
+      renderStep2SystemMatrix();
+      showToast(`Đã xóa điểm của ${PILLARS[state.currentPillar].name}.`, 'warning');
+    }
+
+    function clearAllScores() {
+      if (!confirm('Xóa toàn bộ điểm của 24 tiêu chí? Thao tác này không hoàn tác được.')) return;
+      state.scores = {};
+      state.customPriorities = {};
+      state.isSample = false;
+      saveState();
+      if (state.currentStep === 1) renderStep1Culture();
+      if (state.currentStep === 2) renderStep2SystemMatrix();
+      updateHeaderSummary();
+      showToast('Đã xóa toàn bộ điểm chẩn đoán (24 tiêu chí).', 'warning');
+    }
+
+    // ==================== 9. BƯỚC 3: CHIẾN LƯỢC TRIỂN KHAI THEO VĂN HÓA & PHÂN TÍCH GAP ====================
+    function updateContextSettings() {
+      state.orgType = document.getElementById('select-org-type').value;
+      state.targetScore = parseFloat(document.getElementById('select-target-score').value);
+      saveState();
+      renderStep3StrategyAndGap();
+    }
+
+    function getCultureRiskGuardrail() {
+      const culCriteria = CULTURE_PILLAR.criteria;
+      let lowest = null;
+      culCriteria.forEach(c => {
+        const val = Number(state.scores[c.id]);
+        if (val >= 1 && val <= 5) {
+          if (!lowest || val < lowest.score) {
+            lowest = { ...c, score: val };
+          }
+        }
+      });
+
+      const guardrailMap = {
+        'cul_1': 'Lãnh đạo đang thiếu hiện diện tại hiện trường (Điểm thấp nhất). Tuyệt đối không giao khoán 5S/Kaizen cho phòng Lean hay tổ trưởng tự làm; Giám đốc phải trực tiếp đi Gemba Walk tuần đầu tiên.',
+        'cul_2': 'Tâm lý an toàn & văn hóa không đổ lỗi đang yếu (Điểm thấp nhất). Cảnh báo: Không dùng Gemba Walk hay Audit 5S để phê bình, trừ lương cá nhân — nếu không tuyến đầu sẽ giấu lỗi và làm đối phó.',
+        'cul_3': 'Tổ chức đang nặng tư duy "chữa cháy" sự vụ (Điểm thấp nhất). Cảnh báo: Tránh mở quá nhiều dự án Kaizen lớn cùng lúc; hãy tập trung ổn định Standard Work và giải quyết 3 lỗi lặp lại bằng 5 Whys.',
+        'cul_4': 'Tuyến đầu còn thụ động, ngại góp ý (Điểm thấp nhất). Cảnh báo: Không ép chỉ tiêu số lượng phiếu Kaizen ngay tháng đầu; hãy bắt đầu bằng việc hỏi "Khó khăn nhất trong ca làm hôm nay là gì?" và giải quyết ngay.',
+        'cul_5': 'Kỷ luật tuân thủ chuẩn chưa đồng đều (Điểm thấp nhất). Cảnh báo: Không bỏ qua bước Săn sóc (Seiketsu) — phải chụp ảnh Before/After và kiểm tra đầu ca hàng ngày trước khi mở rộng.',
+        'cul_6': 'Thiếu khung thời gian & vật tư cải tiến (Điểm thấp nhất). Cảnh báo: Không yêu cầu công nhân ở lại ngoài giờ làm 5S; phải cấp 10 phút cuối ca và quỹ vật tư nhanh giải ngân trong 48 giờ.'
+      };
+
+      if (!lowest) {
+        return 'Hãy chấm điểm 6 tiêu chí Văn hóa ở Bước 1 để nhận cảnh báo rủi ro văn hóa cá nhân hóa cho doanh nghiệp.';
+      }
+      return `[${lowest.shortName}: ${lowest.score}.0/5.0] ${guardrailMap[lowest.id]}`;
+    }
+
+    function renderCultureStrategyMatrix() {
+      const stats = getOverallStats();
+      const culAvg = stats.cul.avg;
+      const sysAvg = stats.sysAvg;
+      const arch = getCultureArchetype(culAvg);
+      const guardrail = getCultureRiskGuardrail();
+
+      // Xác định ô ma trận Culture x System Maturity
+      let matrixQuadrantTitle = 'Chưa đủ dữ liệu ma trận (Vui lòng chấm Bước 1 & Bước 2)';
+      let matrixQuadrantDesc = 'Kết hợp điểm Văn hóa (Bước 1) và điểm Hệ thống 5S–Kaizen–Gemba (Bước 2) để định vị chiến lược.';
+
+      if (culAvg !== null && sysAvg !== null) {
+        const highCulture = culAvg >= 3.0;
+        const highSystem = sysAvg >= 3.0;
+        if (!highCulture && !highSystem) {
+          matrixQuadrantTitle = 'Vùng A: Văn hóa Chưa sẵn sàng (<3.0) × Hệ thống Sơ khai (<3.0) → Chiến lược "Gieo hạt tại Model Area"';
+          matrixQuadrantDesc = 'Ưu tiên xây dựng niềm tin và thói quen tại 1 khu vực mẫu nhỏ (Pilot) với sự dẫn dắt trực tiếp của Lãnh đạo và Quick Wins thiết thực trước khi nhân rộng.';
+        } else if (!highCulture && highSystem) {
+          matrixQuadrantTitle = 'Vùng B: Văn hóa Yếu (<3.0) × Công cụ Khá (≥3.0) → Chiến lược "Chuyển từ Đối phó sang Tự giác"';
+          matrixQuadrantDesc = 'Doanh nghiệp đã có quy trình/bảng biểu nhưng mang tính hình thức. Cần tập trung vào Gemba Coaching, Psychological Safety và trao quyền tuyến đầu để giữ lửa bền vững.';
+        } else if (highCulture && !highSystem) {
+          matrixQuadrantTitle = 'Vùng C: Văn hóa Sẵn sàng (≥3.0) × Công cụ Sơ khai (<3.0) → Chiến lược "Bứt phá Chuẩn hóa Nhanh"';
+          matrixQuadrantDesc = 'Đội ngũ có tinh thần hợp tác tốt nhưng thiếu phương pháp bài bản. Có thể triển khai cuốn chiếu nhanh bộ công cụ Visual Management, SQDCM, 5 Whys và Audit 5S.';
+        } else {
+          matrixQuadrantTitle = 'Vùng D: Văn hóa Vững (≥3.0) × Hệ thống Trưởng thành (≥3.0) → Chiến lược "Tối ưu Dòng chảy & Yokoten"';
+          matrixQuadrantDesc = 'Nền tảng vững chắc cả con người lẫn hệ thống. Tập trung nhân rộng ngang (Yokoten), Poka-Yoke chống lỗi và liên thông chuỗi giá trị toàn đơn vị.';
+        }
+      }
+
+      const card = document.getElementById('culture-strategy-matrix-card');
+      card.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[#0B3B68]">
+              Ma trận Quyết định Cách Triển khai (Readiness &amp; Culture × System Maturity)
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+              ${matrixQuadrantTitle}
+            </h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <span class="px-3 py-1 rounded-md text-xs font-bold bg-[#EFF6FF] text-[#0B3B68] border border-[#BFDBFE]">
+              Văn hóa: ${culAvg !== null ? culAvg.toFixed(1) : '—'}/5.0
+            </span>
+            <span class="px-3 py-1 rounded-md text-xs font-bold bg-slate-100 text-slate-800 border border-slate-300">
+              Hệ thống 5S-KZ-GB: ${sysAvg !== null ? sysAvg.toFixed(1) : '—'}/5.0
+            </span>
+          </div>
+        </div>
+
+        <p class="mt-3 text-sm text-slate-700 leading-relaxed">
+          ${matrixQuadrantDesc}
+        </p>
+
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#0B3B68] mb-1">
+              1. Phạm vi áp dụng (Scope)
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">${arch.scope}</p>
+          </div>
+
+          <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#0B3B68] mb-1">
+              2. Nhịp độ dẫn dắt (Governance &amp; Leadership)
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">${arch.governance}</p>
+          </div>
+
+          <div class="p-4 rounded-lg bg-[#ECFDF5] border border-[#86EFAC]">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#16A34A] mb-1">
+              3. Trọng tâm kích hoạt (Activation Lever)
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">${arch.lever}</p>
+          </div>
+
+          <div class="p-4 rounded-lg bg-orange-50 border border-orange-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#EA580C] mb-1">
+              4. Cảnh báo rủi ro văn hóa (Culture Risk Guardrail)
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">${guardrail}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function getCriterionPriorityInfo(criterionId, currentScore) {
+      const target = state.targetScore;
+      const gap = currentScore ? +(target - currentScore).toFixed(1) : +(target - 1.0).toFixed(1);
+
+      let defaultPriority = 'maintain';
+      if (!currentScore || gap >= 1.5 || currentScore <= 2) {
+        defaultPriority = 'high';
+      } else if (gap > 0 || currentScore === 3) {
+        defaultPriority = 'medium';
+      }
+
+      const priority = state.customPriorities[criterionId] || defaultPriority;
+
+      const baseTemplatePhase = CRITERION_ACTIONS[criterionId]?.phase || 60;
+      let assignedPhase = baseTemplatePhase;
+      if (priority === 'high' && baseTemplatePhase === 90) {
+        assignedPhase = 60;
+      } else if (priority === 'maintain') {
+        assignedPhase = 90;
+      }
+
+      return { gap, priority, assignedPhase };
+    }
+
+    function setCustomPriority(criterionId, value) {
+      state.customPriorities[criterionId] = value;
+      saveState();
+      renderStep3StrategyAndGap();
+    }
+
+    function resetCustomPriorities() {
+      state.customPriorities = {};
+      saveState();
+      renderStep3StrategyAndGap();
+      showToast('Đã khôi phục phân bổ ưu tiên tự động theo mức Gap.', 'success');
+    }
+
+    function renderStep3StrategyAndGap() {
+      document.getElementById('select-org-type').value = state.orgType;
+      document.getElementById('select-target-score').value = state.targetScore.toFixed(1);
+
+      renderCultureStrategyMatrix();
+
+      const target = state.targetScore;
+      const pillarList = [
+        { id: 'culture', name: 'Sẵn sàng & Văn hóa' },
+        { id: '5s', name: 'Hệ thống 5S' },
+        { id: 'kaizen', name: 'Hệ thống Kaizen' },
+        { id: 'gemba', name: 'Hệ thống Gemba Walk' }
+      ];
+
+      const summaryTbody = document.getElementById('pillar-summary-tbody');
+      const barsContainer = document.getElementById('pillar-bars-container');
+      summaryTbody.innerHTML = '';
+      barsContainer.innerHTML = '';
+
+      pillarList.forEach(pInfo => {
+        const stat = getPillarStats(pInfo.id);
+        const badge = getMaturityBadge(stat.avg);
+        const gapVal = stat.avg !== null ? +(target - stat.avg).toFixed(2) : null;
+        const gapDisplay = gapVal === null ? '—' : gapVal > 0 ? `-${gapVal.toFixed(1)}` : `+${Math.abs(gapVal).toFixed(1)}`;
+        const gapColor = gapVal === null ? 'text-slate-400' : gapVal > 0 ? 'text-[#EA580C] font-bold' : 'text-[#16A34A] font-bold';
+
+        const tr = document.createElement('tr');
+        if (pInfo.id === 'culture') tr.className = 'bg-[#EFF6FF]/50';
+        tr.innerHTML = `
+          <td class="p-3 font-bold text-[#0B3B68]">${pInfo.name}</td>
+          <td class="p-3 text-center text-slate-600">${stat.count}/${stat.total}</td>
+          <td class="p-3 text-center font-extrabold text-slate-900">${stat.avg !== null ? stat.avg.toFixed(1) : '—'}</td>
+          <td class="p-3 text-center font-semibold text-[#16A34A]">${target.toFixed(1)}</td>
+          <td class="p-3 text-center ${gapColor}">${gapDisplay}</td>
+          <td class="p-3">
+            <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold border ${badge.cls}">
+              ${badge.label}
+            </span>
+          </td>
+        `;
+        summaryTbody.appendChild(tr);
+
+        const currentPct = stat.avg !== null ? Math.min(100, (stat.avg / 5) * 100) : 0;
+        const targetPct = Math.min(100, (target / 5) * 100);
+        const gapWidthPct = Math.max(0, targetPct - currentPct);
+
+        const barDiv = document.createElement('div');
+        barDiv.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+            <span class="text-slate-800">${pInfo.name}</span>
+            <span class="text-slate-600">
+              Hiện tại: <strong class="text-[#0B3B68]">${stat.avg !== null ? stat.avg.toFixed(1) : '0.0'}</strong> / Mục tiêu: <strong class="text-[#16A34A]">${target.toFixed(1)}</strong>
+            </span>
+          </div>
+          <div class="relative w-full h-5 bg-slate-100 rounded-md overflow-hidden border border-slate-200">
+            <div class="h-full bg-[#0B3B68] transition-all duration-300" style="width: ${currentPct}%"></div>
+            <div class="absolute top-0 h-full bg-[#EA580C]/25 border-y border-dashed border-[#EA580C]" style="left: ${currentPct}%; width: ${gapWidthPct}%"></div>
+            <div class="absolute top-0 bottom-0 w-1 bg-[#16A34A]" style="left: calc(${targetPct}% - 2px)"></div>
+          </div>
+        `;
+        barsContainer.appendChild(barDiv);
+      });
+
+      const allCriteria = getAllCriteria().map(c => {
+        const cur = Number(state.scores[c.id]) || null;
+        const info = getCriterionPriorityInfo(c.id, cur);
+        return { ...c, cur, ...info };
+      });
+
+      allCriteria.sort((a, b) => {
+        const gapA = a.cur !== null ? target - a.cur : 99;
+        const gapB = b.cur !== null ? target - b.cur : 99;
+        if (gapB !== gapA) return gapB - gapA;
+        if (a.pillarId === 'culture' && b.pillarId !== 'culture') return -1;
+        if (a.pillarId !== 'culture' && b.pillarId === 'culture') return 1;
+        return (a.cur || 0) - (b.cur || 0);
+      });
+
+      const gapsTbody = document.getElementById('top-gaps-tbody');
+      gapsTbody.innerHTML = '';
+
+      allCriteria.forEach((item, index) => {
+        const gapNum = item.cur !== null ? +(target - item.cur).toFixed(1) : null;
+        const phaseBadge = item.assignedPhase === 30
+          ? { text: 'Nhóm 1: 0–30 ngày', cls: 'bg-orange-50 text-[#EA580C] border-orange-200' }
+          : item.assignedPhase === 60
+          ? { text: 'Nhóm 2: 31–60 ngày', cls: 'bg-blue-50 text-[#0B3B68] border-blue-200' }
+          : { text: 'Nhóm 3: 61–90 ngày', cls: 'bg-[#ECFDF5] text-[#16A34A] border-[#86EFAC]' };
+
+        const pillarTagCls = item.pillarId === 'culture'
+          ? 'bg-[#EFF6FF] text-[#0B3B68] border border-[#BFDBFE]'
+          : 'bg-slate-100 text-slate-700';
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/60';
+        tr.innerHTML = `
+          <td class="p-3 text-center font-bold text-slate-400">${index + 1}</td>
+          <td class="p-3">
+            <span class="px-2 py-0.5 rounded text-xs font-bold ${pillarTagCls}">
+              ${item.pillarName}
+            </span>
+          </td>
+          <td class="p-3 font-medium text-slate-800">${item.name}</td>
+          <td class="p-3 text-center font-bold ${item.cur ? 'text-slate-900' : 'text-slate-400'}">
+            ${item.cur !== null ? item.cur.toFixed(1) : 'Chưa chấm'}
+          </td>
+          <td class="p-3 text-center font-semibold text-[#16A34A]">${target.toFixed(1)}</td>
+          <td class="p-3 text-center font-bold ${gapNum !== null && gapNum > 0 ? 'text-[#EA580C]' : 'text-[#16A34A]'}">
+            ${gapNum === null ? '—' : gapNum > 0 ? `-${gapNum.toFixed(1)}` : 'Đạt'}
+          </td>
+          <td class="p-3">
+            <select onchange="setCustomPriority('${item.id}', this.value)" class="w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#0B3B68]">
+              <option value="high" ${item.priority === 'high' ? 'selected' : ''}>Cao (Xử lý ngay)</option>
+              <option value="medium" ${item.priority === 'medium' ? 'selected' : ''}>Trung bình (Chuẩn hóa)</option>
+              <option value="maintain" ${item.priority === 'maintain' ? 'selected' : ''}>Duy trì / Nhân rộng</option>
+            </select>
+          </td>
+          <td class="p-3">
+            <span class="inline-block px-2.5 py-1 rounded text-xs font-semibold border ${phaseBadge.cls}">
+              ${phaseBadge.text}
+            </span>
+          </td>
+        `;
+        gapsTbody.appendChild(tr);
+      });
+    }
+
+    // ==================== 10. BƯỚC 4: LỘ TRÌNH 30 - 60 - 90 NGÀY & ĐÁNH GIÁ LẠI ====================
+    function generateRoadmapTasks() {
+      const orgMeta = ORG_CONTEXT_META[state.orgType];
+      const stats = getOverallStats();
+      const culAvg = stats.cul.avg;
+      const allCriteria = getAllCriteria();
+      const tasks = [];
+
+      // Đầu việc định vị phạm vi dựa trên Hồ sơ Văn hóa Bước 1
+      const scopeHint = (culAvg !== null && culAvg < 3.0)
+        ? `Chọn 1 khu vực mẫu (Pilot / Model Area: ${orgMeta.areaExample}) để làm điểm trước khi nhân rộng, tránh triển khai dàn trải.`
+        : `Triển khai đồng bộ tại các khu vực trọng điểm (${orgMeta.areaExample}) kết hợp Quick Win (${orgMeta.quickWinHint}).`;
+
+      tasks.push({
+        id: 'core_30_kickoff',
+        phase: 30,
+        pillar: 'culture',
+        owner: orgMeta.ownerDefault,
+        text: `${scopeHint} Khởi động bằng Quick Win (${orgMeta.quickWinHint}) để tạo niềm tin ngay trong 2 tuần đầu.`,
+        isCustom: false
+      });
+
+      // Đưa các tiêu chí Văn hóa & Hệ thống có Gap vào đúng giai đoạn
+      allCriteria.forEach(c => {
+        const cur = Number(state.scores[c.id]) || null;
+        const info = getCriterionPriorityInfo(c.id, cur);
+        const template = CRITERION_ACTIONS[c.id];
+
+        if (cur === null || cur <= 3 || info.gap > 0) {
+          tasks.push({
+            id: `auto_${c.id}`,
+            phase: info.assignedPhase,
+            pillar: template.pillar,
+            owner: template.owner,
+            text: template.text,
+            criterionRef: c.name,
+            scoreRef: cur,
+            isCustom: false
+          });
+        }
+      });
+
+      tasks.push({
+        id: 'core_60_audit',
+        phase: 60,
+        pillar: '5s',
+        owner: 'Ban 5S & Tổ trưởng',
+        text: 'Duy trì nhịp độ Audit 5S chéo hàng tuần và họp rà soát hành động khắc phục (PDCA) tại hiện trường mỗi thứ Sáu.',
+        isCustom: false
+      });
+
+      tasks.push({
+        id: 'core_90_review',
+        phase: 90,
+        pillar: 'gemba',
+        owner: 'Ban Giám đốc & Lean Team',
+        text: 'Tổ chức đánh giá tổng kết 90 ngày (Re-assessment 24 tiêu chí Văn hóa & Hệ thống), vinh danh tập thể xuất sắc và thiết lập mục tiêu chu kỳ 90 ngày tiếp theo.',
+        isCustom: false
+      });
+
+      state.customTasks.forEach(ct => {
+        tasks.push({ ...ct, isCustom: true });
+      });
+
+      return tasks;
+    }
+
+    function setRoadmapFilter(filter) {
+      state.roadmapFilter = filter;
+      saveState();
+      renderStep4RoadmapAndReview();
+    }
+
+    function toggleTaskComplete(taskId) {
+      if (state.completedTasks[taskId]) {
+        delete state.completedTasks[taskId];
+      } else {
+        state.completedTasks[taskId] = true;
+      }
+      saveState();
+      renderStep4RoadmapAndReview();
+    }
+
+    function deleteCustomTask(taskId) {
+      state.customTasks = state.customTasks.filter(t => t.id !== taskId);
+      delete state.completedTasks[taskId];
+      saveState();
+      renderStep4RoadmapAndReview();
+      showToast('Đã xóa đầu việc tùy chỉnh.', 'warning');
+    }
+
+    function openAddTaskModal(defaultPhase = '30') {
+      document.getElementById('custom-task-phase-select').value = String(defaultPhase);
+      document.getElementById('custom-task-owner').value = '';
+      document.getElementById('custom-task-text').value = '';
+      document.getElementById('custom-task-modal').classList.remove('hidden');
+    }
+
+    function closeAddTaskModal() {
+      document.getElementById('custom-task-modal').classList.add('hidden');
+    }
+
+    function submitCustomTask(e) {
+      e.preventDefault();
+      const phase = parseInt(document.getElementById('custom-task-phase-select').value, 10);
+      const pillar = document.getElementById('custom-task-pillar').value;
+      const owner = document.getElementById('custom-task-owner').value.trim();
+      const text = document.getElementById('custom-task-text').value.trim();
+
+      if (!owner || !text) return;
+
+      state.customTasks.push({
+        id: 'custom_' + Date.now(),
+        phase,
+        pillar,
+        owner,
+        text
+      });
+      saveState();
+      closeAddTaskModal();
+      renderStep4RoadmapAndReview();
+      showToast('Đã thêm đầu việc mới vào lộ trình!', 'success');
+    }
+
+    function saveKpis() {
+      state.kpis = {
+        audit5s: document.getElementById('kpi-audit-5s').value,
+        kaizenCount: document.getElementById('kpi-kaizen-count').value,
+        gembaRate: document.getElementById('kpi-gemba-rate').value,
+        actionClose: document.getElementById('kpi-action-close').value
+      };
+      saveState();
+    }
+
+    function setReassessScore(criterionId, val) {
+      const num = parseInt(val, 10);
+      if (!num) {
+        delete state.reassessScores[criterionId];
+      } else {
+        state.reassessScores[criterionId] = num;
+      }
+      saveState();
+      renderStep4RoadmapAndReview();
+    }
+
+    function simulate90DayReassessment() {
+      const allCriteria = getAllCriteria();
+      allCriteria.forEach(c => {
+        const base = Number(state.scores[c.id]) || 2;
+        const improved = Math.min(5, Math.max(base + 1, Math.round(state.targetScore)));
+        state.reassessScores[c.id] = improved;
+      });
+      saveState();
+      renderStep4RoadmapAndReview();
+      showToast('Đã mô phỏng bộ điểm đánh giá lại sau 90 ngày (24 tiêu chí)!', 'success');
+    }
+
+    function clearReassessmentScores() {
+      state.reassessScores = {};
+      saveState();
+      renderStep4RoadmapAndReview();
+      showToast('Đã xóa dữ liệu chấm lại sau 90 ngày.', 'warning');
+    }
+
+    function renderStep4RoadmapAndReview() {
+      const orgMeta = ORG_CONTEXT_META[state.orgType];
+      const stats = getOverallStats();
+      const arch = getCultureArchetype(stats.cul.avg);
+      document.getElementById('roadmap-context-label').textContent = `${orgMeta.label} • ${arch.title.split('–')[0].trim()} • Mục tiêu ${state.targetScore.toFixed(1)}/5.0`;
+
+      ['all', 'culture', '5s', 'kaizen', 'gemba'].forEach(f => {
+        const btn = document.getElementById(`rm-filter-${f}`);
+        if (state.roadmapFilter === f) {
+          btn.className = 'rm-filter-btn px-3 py-1.5 rounded-md text-xs font-bold border cursor-pointer bg-[#0B3B68] text-white border-[#0B3B68]';
+        } else {
+          btn.className = 'rm-filter-btn px-3 py-1.5 rounded-md text-xs font-semibold border cursor-pointer bg-white hover:bg-slate-50 text-slate-700 border-slate-300';
+        }
+      });
+
+      const allTasks = generateRoadmapTasks();
+      const completedCount = allTasks.filter(t => state.completedTasks[t.id]).length;
+      const pct = allTasks.length > 0 ? Math.round((completedCount / allTasks.length) * 100) : 0;
+      document.getElementById('roadmap-completion-summary').textContent = `Hoàn thành: ${completedCount}/${allTasks.length} đầu việc (${pct}%)`;
+
+      const phasesMeta = [
+        {
+          phase: 30,
+          title: '0 – 30 Ngày: Chuẩn bị Văn hóa, Ổn định Nền tảng & Quick Wins',
+          focus: 'Thiết lập cam kết lãnh đạo, Psychological Safety, sàng lọc Model Area và kích hoạt Quick Wins.',
+          deliverable: 'Lãnh đạo đi Gemba đúng lịch, Pilot sạch gọn chuẩn 5S, Bảng SQDCM vận hành đầu ca, ≥1 Quick Win/tổ.',
+          tools: 'Leader Standard Work, Psychological Safety, Seiri, Red Tag, SQDCM, Quick Wins',
+          headerBg: 'bg-[#0B3B68]'
+        },
+        {
+          phase: 60,
+          title: '31 – 60 Ngày: Chuẩn hóa, Vận hành Hệ thống & Gắn kết Tuyến đầu',
+          focus: 'Khóa chuẩn bằng hình ảnh Trước–Sau, gắn vệ sinh với kiểm tra thiết bị, trao quyền tuyến đầu & đóng Action Log.',
+          deliverable: 'Bộ Standard Work 5S trực quan, Audit 5S hàng tuần, xử lý Top 3 vấn đề bằng 5 Whys/PDCA, tỷ lệ đóng Action ≥85%.',
+          tools: 'Seiketsu, Cleaning = Inspection, 5 Whys, PDCA, Action Log, Frontline Empowerment',
+          headerBg: 'bg-[#0B3B68]'
+        },
+        {
+          phase: 90,
+          title: '61 – 90 Ngày: Duy trì Kỷ luật Tự giác (Shitsuke) & Nhân rộng (Yokoten)',
+          focus: 'Duy trì kỷ luật tự giác Shitsuke, nhân rộng ngang các cải tiến hiệu quả và gắn KPI vào khen thưởng.',
+          deliverable: 'Nhân rộng Yokoten toàn đơn vị, duy trì Audit >85 điểm, hoàn tất chấm lại 24 tiêu chí sau 90 ngày.',
+          tools: 'Shitsuke, Yokoten, Kaizen Showcase, 90-Day Re-assessment',
+          headerBg: 'bg-[#16A34A]'
+        }
+      ];
+
+      const container = document.getElementById('roadmap-columns-container');
+      container.innerHTML = '';
+
+      phasesMeta.forEach(pm => {
+        const phaseTasks = allTasks.filter(t => t.phase === pm.phase && (state.roadmapFilter === 'all' || t.pillar === state.roadmapFilter));
+        const phaseDone = phaseTasks.filter(t => state.completedTasks[t.id]).length;
+
+        const col = document.createElement('div');
+        col.className = 'bg-white border border-slate-200 rounded-xl flex flex-col justify-between overflow-hidden print-break-inside-avoid';
+
+        let tasksHtml = '';
+        if (phaseTasks.length === 0) {
+          tasksHtml = `<div class="p-4 text-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-lg">Không có đầu việc thuộc bộ lọc hiện tại.</div>`;
+        } else {
+          tasksHtml = phaseTasks.map(task => {
+            const isDone = !!state.completedTasks[task.id];
+            const pillarTag = task.pillar === 'culture'
+              ? { label: 'Văn hóa', cls: 'bg-purple-50 text-purple-800 border-purple-200' }
+              : task.pillar === '5s'
+              ? { label: '5S', cls: 'bg-blue-50 text-[#0B3B68] border-blue-200' }
+              : task.pillar === 'kaizen'
+              ? { label: 'Kaizen', cls: 'bg-orange-50 text-[#EA580C] border-orange-200' }
+              : { label: 'Gemba Walk', cls: 'bg-[#ECFDF5] text-[#16A34A] border-[#86EFAC]' };
+
+            return `
+              <div class="p-3.5 rounded-lg border transition-colors ${isDone ? 'bg-[#ECFDF5]/60 border-[#86EFAC]' : 'bg-white border-slate-200 hover:border-slate-300'}">
+                <div class="flex items-start gap-2.5">
+                  <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleTaskComplete('${task.id}')" class="mt-1 w-4 h-4 accent-[#16A34A] rounded cursor-pointer shrink-0" />
+                  <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                      <span class="px-2 py-0.5 rounded text-[11px] font-bold border ${pillarTag.cls} badge-print">
+                        ${pillarTag.label}
+                      </span>
+                      <span class="text-[11px] font-medium text-slate-500">
+                        RACI: <strong class="text-slate-700">${task.owner}</strong>
+                      </span>
+                    </div>
+                    <p class="text-xs sm:text-[13px] leading-relaxed ${isDone ? 'line-through text-slate-500' : 'text-slate-800'}">
+                      ${task.text}
+                    </p>
+                    ${task.isCustom ? `
+                      <div class="mt-2 flex justify-end no-print">
+                        <button onclick="deleteCustomTask('${task.id}')" class="text-[11px] text-red-600 hover:underline cursor-pointer">Xóa việc này</button>
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        col.innerHTML = `
+          <div>
+            <div class="${pm.headerBg} text-white p-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-white/80">Giai đoạn ${pm.phase} ngày</span>
+                <span class="text-xs font-bold bg-white/20 px-2 py-0.5 rounded">${phaseDone}/${phaseTasks.length} xong</span>
+              </div>
+              <h3 class="mt-1 text-base font-bold leading-snug">${pm.title}</h3>
+            </div>
+
+            <div class="p-4 bg-slate-50 border-b border-slate-200 space-y-2 text-xs">
+              <div>
+                <span class="font-bold text-[#0B3B68]">Tiêu điểm:</span>
+                <span class="text-slate-700">${pm.focus}</span>
+              </div>
+              <div>
+                <span class="font-bold text-[#16A34A]">Đầu ra (Deliverables):</span>
+                <span class="text-slate-700">${pm.deliverable}</span>
+              </div>
+              <div>
+                <span class="font-bold text-slate-700">Công cụ Lean:</span>
+                <span class="text-slate-600 font-medium">${pm.tools}</span>
+              </div>
+            </div>
+
+            <div class="p-4 space-y-2.5">
+              ${tasksHtml}
+            </div>
+          </div>
+
+          <div class="p-3 bg-slate-50 border-t border-slate-200 no-print">
+            <button onclick="openAddTaskModal(${pm.phase})" class="w-full py-2 px-3 rounded-lg border border-dashed border-[#0B3B68] text-[#0B3B68] hover:bg-[#EFF6FF] text-xs font-bold transition-colors cursor-pointer">
+              + Thêm đầu việc tùy chỉnh
+            </button>
+          </div>
+        `;
+
+        container.appendChild(col);
+      });
+
+      // Cập nhật phần Tiến độ, KPI & Bảng Đối chiếu 24 Tiêu chí ở cuối Bước 4
+      document.getElementById('kpi-audit-5s').value = state.kpis.audit5s || '';
+      document.getElementById('kpi-kaizen-count').value = state.kpis.kaizenCount || '';
+      document.getElementById('kpi-gemba-rate').value = state.kpis.gembaRate || '';
+      document.getElementById('kpi-action-close').value = state.kpis.actionClose || '';
+
+      document.getElementById('step4-roadmap-pct').textContent = `${pct}% (${completedCount}/${allTasks.length} việc)`;
+      document.getElementById('step4-roadmap-bar').style.width = `${pct}%`;
+
+      [30, 60, 90].forEach(p => {
+        const pTasks = allTasks.filter(t => t.phase === p);
+        const pDone = pTasks.filter(t => state.completedTasks[t.id]).length;
+        const label = p === 30 ? '0–30 ngày' : p === 60 ? '31–60 ngày' : '61–90 ngày';
+        document.getElementById(`step4-phase${p}-stat`).textContent = `${label}: ${pDone}/${pTasks.length} xong`;
+      });
+
+      const tbody = document.getElementById('reassessment-tbody');
+      tbody.innerHTML = '';
+
+      const allCriteria = getAllCriteria();
+      let deltaSum = 0;
+      let deltaCount = 0;
+
+      allCriteria.forEach(c => {
+        const base = Number(state.scores[c.id]) || null;
+        const re = Number(state.reassessScores[c.id]) || null;
+        const delta = (base !== null && re !== null) ? (re - base) : null;
+
+        if (delta !== null) {
+          deltaSum += delta;
+          deltaCount++;
+        }
+
+        const deltaHtml = delta === null
+          ? `<span class="text-slate-400">—</span>`
+          : delta > 0
+          ? `<span class="font-extrabold text-[#16A34A]">+${delta.toFixed(1)}</span>`
+          : delta === 0
+          ? `<span class="font-semibold text-slate-600">0.0</span>`
+          : `<span class="font-bold text-red-600">${delta.toFixed(1)}</span>`;
+
+        const statusHtml = re === null
+          ? `<span class="px-2 py-0.5 rounded text-xs bg-slate-100 text-slate-500">Chờ chấm lại</span>`
+          : re >= state.targetScore
+          ? `<span class="px-2 py-0.5 rounded text-xs font-bold bg-[#ECFDF5] text-[#16A34A] border border-[#86EFAC]">Đạt mục tiêu</span>`
+          : `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-orange-50 text-[#EA580C] border border-orange-200">Cần tiếp tục</span>`;
+
+        const pillarTagCls = c.pillarId === 'culture'
+          ? 'bg-purple-50 text-purple-800 border border-purple-200'
+          : 'bg-slate-100 text-slate-700';
+
+        const buttonsHtml = [1, 2, 3, 4, 5].map(num => {
+          const active = re === num;
+          return `
+            <button type="button" onclick="setReassessScore('${c.id}', ${active ? 0 : num})" class="w-7 h-7 rounded text-xs font-bold border transition-colors cursor-pointer ${active ? 'bg-[#16A34A] text-white border-[#16A34A]' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300'}">
+              ${num}
+            </button>
+          `;
+        }).join('');
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/50';
+        tr.innerHTML = `
+          <td class="p-3">
+            <span class="px-2 py-0.5 rounded text-xs font-bold ${pillarTagCls}">${c.pillarName}</span>
+          </td>
+          <td class="p-3 font-medium text-slate-800">${c.name}</td>
+          <td class="p-3 text-center font-bold ${base ? 'text-[#0B3B68]' : 'text-slate-400'}">
+            ${base !== null ? base.toFixed(1) : '—'}
+          </td>
+          <td class="p-3">
+            <div class="flex items-center justify-center gap-1">
+              ${buttonsHtml}
+            </div>
+          </td>
+          <td class="p-3 text-center">${deltaHtml}</td>
+          <td class="p-3 text-center">${statusHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const avgDeltaText = deltaCount > 0
+        ? `Tăng trưởng TB: ${deltaSum >= 0 ? '+' : ''}${(deltaSum / deltaCount).toFixed(2)} điểm (${deltaCount}/24 tiêu chí)`
+        : 'Tăng trưởng TB: Chưa có dữ liệu đối chiếu';
+      document.getElementById('step4-delta-summary').textContent = avgDeltaText;
+    }
+
+    function copyRoadmapMarkdown() {
+      const orgMeta = ORG_CONTEXT_META[state.orgType];
+      const allTasks = generateRoadmapTasks();
+      const stats = getOverallStats();
+      const arch = getCultureArchetype(stats.cul.avg);
+
+      let md = `# CHẨN ĐOÁN SẴN SÀNG VĂN HÓA & LỘ TRÌNH 5S – KAIZEN – GEMBA (30 – 60 – 90 NGÀY)\n`;
+      md += `- **Đơn vị áp dụng:** ${orgMeta.label}\n`;
+      md += `- **Hồ sơ Văn hóa:** ${arch.title} (${stats.cul.avg ?? '—'}/5.0)\n`;
+      md += `- **Điểm hiện tại (Baseline):** Văn hóa: ${stats.cul.avg ?? '—'} | 5S: ${stats.s5.avg ?? '—'} | Kaizen: ${stats.kz.avg ?? '—'} | Gemba: ${stats.gb.avg ?? '—'}\n`;
+      md += `- **Mục tiêu sau 90 ngày:** ${state.targetScore.toFixed(1)} / 5.0\n\n`;
+
+      [
+        { phase: 30, name: 'GIAI ĐOẠN 1 (0 – 30 NGÀY): CHUẨN BỊ VĂN HÓA, ỔN ĐỊNH NỀN TẢNG & QUICK WINS' },
+        { phase: 60, name: 'GIAI ĐOẠN 2 (31 – 60 NGÀY): CHUẨN HÓA, VẬN HÀNH HỆ THỐNG & GẮN KẾT TUYẾN ĐẦU' },
+        { phase: 90, name: 'GIAI ĐOẠN 3 (61 – 90 NGÀY): DUY TRÌ KỶ LUẬT TỰ GIÁC (SHITSUKE) & NHÂN RỘNG (YOKOTEN)' }
+      ].forEach(p => {
+        md += `## ${p.name}\n`;
+        const items = allTasks.filter(t => t.phase === p.phase);
+        items.forEach(t => {
+          const check = state.completedTasks[t.id] ? 'x' : ' ';
+          const tag = t.pillar === 'culture' ? 'VĂN HÓA' : t.pillar.toUpperCase();
+          md += `- [${check}] **[${tag}]** ${t.text} *(Phụ trách: ${t.owner})*\n`;
+        });
+        md += `\n`;
+      });
+
+      const textArea = document.createElement('textarea');
+      textArea.value = md;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép toàn bộ Hồ sơ Văn hóa & Lộ trình 30–60–90 ngày dạng Markdown!', 'success');
+      } catch (err) {
+        showToast('Không thể tự động sao chép, vui lòng thử lại.', 'warning');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    // ==================== THÔNG TIN HỌC VIÊN & THẺ KẾT QUẢ ====================
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    function fillStudentInputs() {
+      const s = state.student || { name: '', cls: '', org: '' };
+      document.getElementById('student-name').value = s.name || '';
+      document.getElementById('student-class').value = s.cls || '';
+      document.getElementById('student-org').value = s.org || '';
+      updateStudentStatus();
+    }
+
+    function saveStudentInfo() {
+      state.student = {
+        name: document.getElementById('student-name').value.trim(),
+        cls: document.getElementById('student-class').value.trim(),
+        org: document.getElementById('student-org').value.trim()
+      };
+      saveState();
+      updateStudentStatus();
+    }
+
+    function updateStudentStatus() {
+      const el = document.getElementById('student-info-status');
+      if (state.student && state.student.name) {
+        el.textContent = '✓ Đã điền';
+        el.className = 'text-xs font-semibold px-2.5 py-1 rounded bg-[#ECFDF5] text-[#16A34A] border border-[#86EFAC] self-start';
+      } else {
+        el.textContent = 'Chưa điền họ tên';
+        el.className = 'text-xs font-semibold px-2.5 py-1 rounded bg-orange-50 text-[#EA580C] border border-orange-200 self-start';
+      }
+    }
+
+    function getQuadrantShort(culAvg, sysAvg) {
+      if (culAvg === null || sysAvg === null) return 'Chưa đủ dữ liệu (cần chấm Bước 1 & 2)';
+      const hc = culAvg >= 3.0, hs = sysAvg >= 3.0;
+      if (!hc && !hs) return 'Vùng A – "Gieo hạt tại Model Area"';
+      if (!hc && hs) return 'Vùng B – "Chuyển từ Đối phó sang Tự giác"';
+      if (hc && !hs) return 'Vùng C – "Bứt phá Chuẩn hóa Nhanh"';
+      return 'Vùng D – "Tối ưu Dòng chảy & Yokoten"';
+    }
+
+    function renderResultCard() {
+      const stats = getOverallStats();
+      const arch = getCultureArchetype(stats.cul.avg);
+      const s = state.student || {};
+      const now = new Date();
+      const dateText = now.toLocaleDateString('vi-VN') + ' ' + now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      const orgLabel = ORG_CONTEXT_META[state.orgType]?.label || '';
+
+      const rows = [
+        { label: 'Văn hóa & Sẵn sàng', st: stats.cul },
+        { label: '5S', st: stats.s5 },
+        { label: 'Kaizen', st: stats.kz },
+        { label: 'Gemba Walk', st: stats.gb }
+      ].map(r => {
+        const pct = r.st.avg !== null ? (r.st.avg / 5) * 100 : 0;
+        const tgtPct = (state.targetScore / 5) * 100;
+        const badge = getMaturityBadge(r.st.avg);
+        return `
+          <div>
+            <div class="flex items-baseline justify-between text-sm">
+              <span class="font-semibold text-slate-800">${r.label} <span class="text-xs font-normal text-slate-400">(${r.st.count}/${r.st.total})</span></span>
+              <span class="font-extrabold text-[#0B3B68]">${r.st.avg !== null ? r.st.avg.toFixed(2) : '—'}<span class="text-xs font-semibold text-slate-400"> / 5</span></span>
+            </div>
+            <div class="relative mt-1 h-2.5 bg-slate-100 rounded-full">
+              <div class="h-full bg-[#0B3B68] rounded-full" style="width:${pct}%"></div>
+              <div class="absolute top-[-3px] h-4 w-0.5 bg-[#16A34A]" style="left:${tgtPct}%"></div>
+            </div>
+            <div class="mt-1 text-[11px] text-slate-500">${badge.label}</div>
+          </div>`;
+      }).join('');
+
+      const gaps = getAllCriteria()
+        .map(c => ({ ...c, cur: Number(state.scores[c.id]) || null }))
+        .filter(c => c.cur !== null && c.cur < state.targetScore)
+        .sort((a, b) => a.cur - b.cur)
+        .slice(0, 3);
+      const gapsHtml = gaps.length
+        ? gaps.map((g, i) => `<li class="flex gap-2"><span class="font-bold text-[#EA580C]">${i + 1}.</span><span><strong>[${g.pillarName}]</strong> ${escapeHtml(g.shortName || g.name)} — <strong>${g.cur}/5</strong></span></li>`).join('')
+        : '<li class="text-slate-400">Chưa có dữ liệu</li>';
+
+      const warnings = [];
+      if (state.isSample) warnings.push('⚠ ĐANG DÙNG DỮ LIỆU VÍ DỤ — không phải bài tự đánh giá. Bấm "Làm bài mới" để tự chấm.');
+      if (stats.totalCount < 24) warnings.push(`⚠ Chưa hoàn thành: mới chấm ${stats.totalCount}/24 tiêu chí.`);
+      if (!s.name) warnings.push('⚠ Chưa điền Họ và tên ở Bước 1.');
+
+      document.getElementById('result-card').innerHTML = `
+        <div class="bg-[#0B3B68] text-white px-5 py-4">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-blue-200">Kết quả tự đánh giá · 5S – Kaizen – Gemba</div>
+          <div class="mt-1 text-lg font-extrabold leading-tight">${s.name ? escapeHtml(s.name) : '(Chưa điền họ tên)'}</div>
+          <div class="mt-0.5 text-xs text-blue-100">${[s.cls, s.org].filter(Boolean).map(escapeHtml).join(' · ') || '&nbsp;'}</div>
+          <div class="mt-2 flex justify-between text-[11px] text-blue-200">
+            <span>${escapeHtml(orgLabel)}</span><span>${dateText}</span>
+          </div>
+        </div>
+        ${warnings.length ? `<div class="px-5 py-2.5 bg-orange-50 border-b border-orange-200 text-xs font-semibold text-[#EA580C] space-y-0.5">${warnings.map(w => `<div>${w}</div>`).join('')}</div>` : ''}
+        <div class="px-5 py-4 space-y-3">${rows}</div>
+        <div class="px-5 pb-1 text-[11px] text-slate-500 flex items-center gap-1.5">
+          <span class="inline-block w-0.5 h-3 bg-[#16A34A]"></span> Vạch xanh = mục tiêu 90 ngày (${state.targetScore.toFixed(1)}/5)
+        </div>
+        <div class="px-5 py-3 border-t border-slate-200">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Hồ sơ văn hóa</div>
+          <div class="mt-1 text-sm font-bold text-slate-900">${arch.title}</div>
+          <div class="mt-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">Chiến lược triển khai (Văn hóa × Hệ thống ${stats.sysAvg !== null ? stats.sysAvg.toFixed(1) : '—'})</div>
+          <div class="mt-1 text-sm font-bold text-[#0B3B68]">${getQuadrantShort(stats.cul.avg, stats.sysAvg)}</div>
+        </div>
+        <div class="px-5 py-3 border-t border-slate-200 bg-slate-50">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">3 khoảng trống ưu tiên nhất</div>
+          <ul class="text-xs text-slate-700 space-y-1">${gapsHtml}</ul>
+        </div>
+      `;
+    }
+
+    function openResultCard() {
+      renderResultCard();
+      document.getElementById('result-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeResultCard() {
+      document.getElementById('result-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    async function downloadResultCard() {
+      if (typeof html2canvas !== 'function') {
+        showToast('Chưa tải được công cụ xuất ảnh. Hãy chụp màn hình thẻ kết quả.', 'warning');
+        return;
+      }
+      const btn = document.getElementById('btn-download-card');
+      btn.disabled = true;
+      btn.textContent = 'Đang tạo ảnh…';
+      try {
+        const canvas = await html2canvas(document.getElementById('result-card'), { scale: 2, backgroundColor: '#FFFFFF', useCORS: true });
+        const slug = (state.student?.name || 'hoc-vien')
+          .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
+          .replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '') || 'hoc-vien';
+        const link = document.createElement('a');
+        link.download = `KetQua-5S-Kaizen-${slug}.png`;
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        showToast('Đã tải ảnh Thẻ kết quả.', 'success');
+      } catch (e) {
+        console.warn(e);
+        showToast('Không tạo được ảnh. Hãy chụp màn hình thẻ kết quả.', 'warning');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⬇ Tải ảnh (PNG)';
+      }
+    }
+
+    function startNewAttempt() {
+      if (!confirm('Bắt đầu bài mới sẽ XÓA toàn bộ điểm, lộ trình và thông tin học viên đang lưu trên trình duyệt này. Tiếp tục?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeResultCard();
+    });
+
+    // ==================== KHỞI CHẠY ỨNG DỤNG ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      fillStudentInputs();
+      updateHeaderSummary();
+      switchStep(state.currentStep || 1);
+    });
+  </script>
+</body>
+</html>
